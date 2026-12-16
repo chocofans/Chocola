@@ -9,7 +9,7 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="NotifyGamePage"
       x:Name="pages"
-      Background="Transparent"
+      Background="{DynamicResource LayerFillColorDefaultBrush}"
       Foreground="{DynamicResource TextFillColorTertiaryBrush}"
       xmlns:i="http://schemas.microsoft.com/xaml/behaviors" 
       xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:dt="clr-namespace:Chocola.ItemsControlDT">

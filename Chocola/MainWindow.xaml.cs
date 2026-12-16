@@ -44,6 +44,7 @@ namespace Chocola
             this.DataContext = new MainWinVM();
             Loaded += MainWindow_Loaded;
             Loaded += MainWindow_UpdateCheck;
+            Loaded += MainWindow_Opened;
             win = this;
 
             myini = new Launcher_Ini($@"{Resource.docpath}/GSIConfig/Config/LauncherConfig.ini");
@@ -116,6 +117,16 @@ namespace Chocola
             {
                 UpdateDialog.ShowDialog(updateInfo);
             }
+        }
+
+        private void MainWindow_Opened(object sender, RoutedEventArgs e)
+        {
+            MyNavigation.Navigate(typeof(Chocola.Pages.DefaultGame));
+        }
+
+        private void SettingsBtn_Click(object sender, RoutedEventArgs e)
+        {
+            MyNavigation.Navigate(typeof(Chocola.Pages.SettingApp));
         }
 
         private void Theme_Changed(ApplicationTheme currentTheme, Color systemAccent)

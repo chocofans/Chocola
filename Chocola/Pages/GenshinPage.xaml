@@ -6,5 +6,5 @@
       xmlns:local="clr-namespace:Chocola.Pages" xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="GenshinPage">
+      Title="GenshinPage" Background="{DynamicResource LayerFillColorDefaultBrush}">
 </Page>

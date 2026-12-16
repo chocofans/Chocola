@@ -11,7 +11,7 @@
                 <ui:ControlsDictionary />
                 <ResourceDictionary Source="Style/WPF-UI.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            <FontFamily x:Key="GenshinIcon">pack://application:,,,/Resources/#GenshinIcon</FontFamily>
+            <FontFamily x:Key="GenshinIcon">pack://application:,,,/assets/#GenshinIcon</FontFamily>
             <ControlTemplate x:Key="ItemsControlStyle" TargetType="ItemsControl">
                 <ScrollViewer x:Name="ScrollViewer" Padding="{TemplateBinding Padding}"  HorizontalScrollBarVisibility="auto" VerticalScrollBarVisibility="Auto">
                     <ItemsPresenter/>

@@ -1,8 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0-windows10.0.26100.0;net11.0-windows10.0.26100.0</TargetFrameworks>
+    <AssemblyName>chocola</AssemblyName>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>assets\prod.ico</ApplicationIcon>
     <WarningLevel>4</WarningLevel>
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <PublishUrl>publish\</PublishUrl>
@@ -16,7 +19,7 @@
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
     <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <ApplicationVersion>0.10.24.0</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
@@ -71,7 +74,7 @@
     <Page Remove="Dialogs\**" />
   </ItemGroup>
   <ItemGroup>
-    <None Remove="Resources\image.png" />
+    <None Remove="assets\image.png" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
@@ -88,9 +91,9 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Resources\iconfont.ttf" />
-    <Resource Include="Resources\background01.jpg" />
-    <Resource Include="Resources\background02.jpg" />
+    <Resource Include="assets\iconfont.ttf" />
+    <Resource Include="assets\background01.jpg" />
+    <Resource Include="assets\background02.jpg" />
     <Resource Include="assets\prod.png" />
   </ItemGroup>
   <ItemGroup>
@@ -106,8 +109,15 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Resources\image.png">
+    <Content Include="assets\prod.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+      <TargetPath>chocola_data\prod.ico</TargetPath>
+    </Content>
+    <Content Include="assets\image.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+      <TargetPath>chocola_data\image.png</TargetPath>
     </Content>
   </ItemGroup>
   <ItemGroup>
@@ -116,4 +126,32 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
+  <PropertyGroup>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+  </PropertyGroup>
+  <Target Name="ExcludeChocolaAssemblyFromBundle" BeforeTargets="_ComputeFilesToBundle">
+    <ItemGroup>
+      <ResolvedFileToPublish Update="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == '$(AssemblyName).dll'">
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+  <Target Name="StageLauncherBuild" BeforeTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(ChocolaStagingPublish)' != 'true'">
+    <ItemGroup>
+      <_ChocolaTargetFramework Include="$(TargetFrameworks)" Condition="'$(TargetFramework)' == ''" />
+      <_ChocolaTargetFramework Include="$(TargetFramework)" Condition="'$(TargetFramework)' != ''" />
+    </ItemGroup>
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="StageLauncherBuildForFramework" Properties="Configuration=$(Configuration);Platform=$(Platform);TargetFramework=%(_ChocolaTargetFramework.Identity);IsCrossTargetingBuild=false" />
+  </Target>
+  <Target Name="StageLauncherBuildForFramework" Condition="'$(TargetFramework)' != '' and '$(DesignTimeBuild)' != 'true' and '$(ChocolaStagingPublish)' != 'true'">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish" Properties="Configuration=$(Configuration);Platform=$(Platform);TargetFramework=$(TargetFramework);IsCrossTargetingBuild=false;RuntimeIdentifier=win-x64;SelfContained=false;PublishSingleFile=true;IncludeNativeLibrariesForSelfExtract=true;CopyOutputSymbolsToPublishDirectory=false;ChocolaStagingPublish=true;PublishDir=$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\" />
+    <MakeDir Directories="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola_data;$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\games" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\image.png" DestinationFolder="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola_data" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\image.png')" />
+    <Delete Files="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\image.png" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\image.png')" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config" DestinationFolder="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola_data" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config')" />
+    <Delete Files="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config')" />
+  </Target>
 </Project>

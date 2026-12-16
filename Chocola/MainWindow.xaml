@@ -7,6 +7,7 @@
         xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
         xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:media="clr-namespace:Microsoft.Xaml.Behaviors.Media;assembly=Microsoft.Xaml.Behaviors"
         xmlns:pages="clr-namespace:Chocola.Pages"
         xmlns:convert="clr-namespace:Chocola.Convert"
         xmlns:local="clr-namespace:Chocola"
@@ -15,9 +16,9 @@
         AllowsTransparency="True"
         Background="Transparent"
         x:Name="Home"
-        Title="Chocola v0.09.0" Height="600" Width="1000" Tag="v0.09.0"
+        Title="Chocola v0.10.24" Height="600" Width="1000" Tag="v0.10.24"
         Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-        Icon="/Chocola;component/assets/prod.png"
+        Icon="/chocola;component/assets/prod.png"
         Style="{DynamicResource UiWindowNoResize}">
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="42" ResizeBorderThickness="0" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
@@ -314,31 +315,109 @@
         </Style>
 
 
+        <Storyboard x:Key="WindowOpenAnim">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.38">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.88" To="1" Duration="0:0:0.38">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.88" To="1" Duration="0:0:0.38">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+        <Storyboard x:Key="WindowMinimizeAnim">
+            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.24">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseIn" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" To="0.92" Duration="0:0:0.24">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseIn" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" To="0.92" Duration="0:0:0.24">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseIn" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+        <Storyboard x:Key="WindowCloseAnim">
+            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.24">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseIn" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" To="0.92" Duration="0:0:0.24">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseIn" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" To="0.92" Duration="0:0:0.24">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseIn" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
         <convert:ImageConvert x:Key="ImageConvert1"/>
     </Window.Resources>
     <i:Interaction.Triggers>
         <i:EventTrigger EventName="Loaded">
             <i:InvokeCommandAction Command="{Binding Loaded}"/>
         </i:EventTrigger>
+        <i:EventTrigger SourceName="min" EventName="Click">
+            <media:ControlStoryboardAction Storyboard="{StaticResource WindowMinimizeAnim}" ControlStoryboardOption="Play" />
+        </i:EventTrigger>
+        <i:EventTrigger SourceName="exit" EventName="Click">
+            <media:ControlStoryboardAction Storyboard="{StaticResource WindowCloseAnim}" ControlStoryboardOption="Play" />
+        </i:EventTrigger>
+        <media:StoryboardCompletedTrigger Storyboard="{StaticResource WindowMinimizeAnim}">
+            <i:ChangePropertyAction TargetObject="{Binding ElementName=Home}"
+                                    PropertyName="WindowState" Value="Minimized" />
+        </media:StoryboardCompletedTrigger>
+        <media:StoryboardCompletedTrigger Storyboard="{StaticResource WindowCloseAnim}">
+            <i:CallMethodAction TargetObject="{Binding ElementName=Home}" MethodName="Close" />
+        </media:StoryboardCompletedTrigger>
     </i:Interaction.Triggers>
-    <Grid>
+    <Grid x:Name="WindowSurface" RenderTransformOrigin="0.5,0.5">
+        <Grid.RenderTransform>
+            <ScaleTransform x:Name="WindowScale" ScaleX="1" ScaleY="1" />
+        </Grid.RenderTransform>
+        <Grid.Style>
+            <Style TargetType="Grid">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="Normal">
+                        <DataTrigger.EnterActions>
+                            <BeginStoryboard Storyboard="{StaticResource WindowOpenAnim}" />
+                        </DataTrigger.EnterActions>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Style>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <Image Grid.RowSpan="2" x:Name="BackImage" x:FieldModifier="public" Source="Resources/background01.jpg" Stretch="UniformToFill">
+        <Image Grid.RowSpan="2" x:Name="BackImage" x:FieldModifier="public" Source="assets/background01.jpg" Stretch="UniformToFill">
             <Image.Effect>
                 <BlurEffect x:FieldModifier="public" x:Name="WindowBlur"/>
             </Image.Effect>
         </Image>
-        <Image Grid.RowSpan="2" Source="Resources/background02.jpg" Stretch="UniformToFill" Opacity="0.2" IsHitTestVisible="False" />
+        <Image Grid.RowSpan="2" Source="assets/background02.jpg" Stretch="UniformToFill" Opacity="0.2" IsHitTestVisible="False" />
         <Border Grid.RowSpan="2" Background="#34070B06" IsHitTestVisible="False" />
 
 
         <Grid Grid.Row="0" Height="42">
             <StackPanel x:Name="brand" Margin="10,6,0,0" Orientation="Horizontal"
                         HorizontalAlignment="Left" VerticalAlignment="Top" Height="38" IsHitTestVisible="False">
-                <Image Width="28" Height="28" Source="/Chocola;component/assets/prod.png" />
+                <Image Width="28" Height="28" Source="/chocola;component/assets/prod.png" />
                 <StackPanel Margin="6,0,0,0" VerticalAlignment="Center">
                     <TextBlock Text="Chocola" FontSize="13.5"
                                LineHeight="17" LineStackingStrategy="BlockLineHeight" />
@@ -386,17 +465,12 @@
                             HorizontalAlignment="Center" VerticalAlignment="Center"
                             UseLayoutRounding="False" SnapsToDevicePixels="False" IsHitTestVisible="False" />
                     <Button x:Name="SettingsBtn" Grid.Column="2" Style="{StaticResource BtnStyle}"
+                            Click="SettingsBtn_Click"
                             AutomationProperties.Name="Settings">
                         <Image Source="{StaticResource SettingsIco}" Width="16" Height="16" IsHitTestVisible="False" />
                     </Button>
                     <Button x:Name="min" Grid.Column="3" Style="{StaticResource BtnStyle}"
                             AutomationProperties.Name="Minimize">
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="Click">
-                                <i:ChangePropertyAction TargetObject="{Binding ElementName=Home}"
-                                                        PropertyName="WindowState" Value="Minimized" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
                         <Canvas Width="18" Height="18" IsHitTestVisible="False">
                             <Line X1="4" Y1="9" X2="14" Y2="9" Stroke="{StaticResource WhiteIco}" StrokeThickness="1.6"
                                   StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
@@ -404,11 +478,6 @@
                     </Button>
                     <Button x:Name="exit" Grid.Column="4"
                             AutomationProperties.Name="Close">
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="Click">
-                                <i:CallMethodAction TargetObject="{Binding ElementName=Home}" MethodName="Close" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
                         <Button.Style>
                             <Style TargetType="Button" BasedOn="{StaticResource BtnStyle}">
                                 <Setter Property="Foreground" Value="{StaticResource WhiteIco}" />
@@ -441,13 +510,15 @@
                 x:Name="MyNavigation"
                 PaneDisplayMode="Left"
                 IsPaneOpen="False">
+            <wpfui:NavigationView.Resources>
+                <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#00000000" />
+            </wpfui:NavigationView.Resources>
             <wpfui:NavigationView.MenuItems>
                 <wpfui:NavigationViewItem Content="首页" Icon="{wpfui:SymbolIcon Home28}" TargetPageType="{x:Type pages:Home}" />
                 <wpfui:NavigationViewItem Content="游戏" Icon="{wpfui:SymbolIcon Games16}" TargetPageType="{x:Type pages:DefaultGame}" />
                 <wpfui:NavigationViewItem Content="服务器" Icon="{wpfui:SymbolIcon Server24}" TargetPageType="{x:Type pages:DefaultServer}" />
                 <wpfui:NavigationViewItem Content="官方公告" Icon="{wpfui:SymbolIcon Note16}" TargetPageType="{x:Type pages:NotifyGamePage}" />
                 <wpfui:NavigationViewItem Content="原神" Icon="{wpfui:SymbolIcon AppGeneric24}" TargetPageType="{x:Type pages:GenshinPage}" />
-                <wpfui:NavigationViewItem Content="设置" Icon="{wpfui:SymbolIcon Settings28}" TargetPageTag="设置" TargetPageType="{x:Type pages:SettingApp}" />
             </wpfui:NavigationView.MenuItems>
         </wpfui:NavigationView>
         <wpfui:SnackbarPresenter
