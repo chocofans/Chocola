@@ -1,0 +1,136 @@
+using Chocola.Model;
+using Chocola.Utils;
+using Chocola.Update;
+using Chocola.ViewModels;
+using Microsoft.VisualBasic.Devices;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Management;
+using System.Net;
+using System.Net.Security;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using Wpf.Ui.Appearance;
+
+namespace Chocola
+{
+    /// <summary>
+    /// MainWindow.xaml 的交互逻辑
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        public static Window win { get; set; }
+        public MainWindow()
+        {
+            InitializeComponent();
+            //过滤证书
+            ServicePointManager.ServerCertificateValidationCallback = (sender, cert, chain, error) =>
+            {
+                return error == SslPolicyErrors.None;
+            };
+
+
+            this.DataContext = new MainWinVM();
+            Loaded += MainWindow_Loaded;
+            Loaded += MainWindow_UpdateCheck;
+            win = this;
+
+            myini = new Launcher_Ini($@"{Resource.docpath}/GSIConfig/Config/LauncherConfig.ini");
+        }
+
+        Launcher_Ini myini { get; set; }
+        string Themes = "";
+        private void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            ApplicationThemeManager.Changed += Theme_Changed;    //Window11
+            string IsMica = "";
+            var ismaica = System.Convert.ToBoolean(myini.IniReadValue("Style", "IsMica"));
+
+            switch (myini.IniReadValue("Style", "Theme"))
+            {
+                case "Auto":
+                    Themes = "Auto";
+                    break;
+                case "Dark":
+                    Themes = "Dark";
+                    break;
+                case "Light":
+                    Themes = "Light";
+                    break;
+            }
+            if (ismaica == true)
+            {
+                //这一段是专门对于Win11，且开启Mica特效
+                ApplicationThemeManager.Apply(
+                        Themes == "Dark" ? ApplicationTheme.Dark : ApplicationTheme.Light,
+                        Wpf.Ui.Controls.WindowBackdropType.None, true);
+                return;
+            }
+            else
+            {
+                if(Themes =="Auto")
+                    Wpf.Ui.Appearance.SystemThemeWatcher.Watch(this, Wpf.Ui.Controls.WindowBackdropType.None, true);
+                else
+                {
+                    ApplicationThemeManager.Apply(
+                        Themes == "Dark" ? ApplicationTheme.Dark : ApplicationTheme.Light,
+                        Wpf.Ui.Controls.WindowBackdropType.None, true);
+                }
+                
+                
+                BackImage.Opacity = double.Parse(myini.IniReadValue("Style", "Tran"));
+                WindowBlur.Radius = double.Parse(myini.IniReadValue("Style", "Blur"));
+                try
+                {
+                    var bitmap = new BitmapImage(new Uri(myini.IniReadValue("Style", "BackImage")));
+                    bitmap.DecodePixelHeight = 1000;
+                    bitmap.DecodePixelWidth = 1000;
+                    BackImage.Source = bitmap;
+                }
+                catch (Exception)
+                {
+                }
+                Console.WriteLine("完成启动器启动。");
+            }
+        }
+
+        private async void MainWindow_UpdateCheck(object sender, RoutedEventArgs e)
+        {
+            if (myini.IniReadValue("Chocola", "EnableUpdates") == "False")
+                return;
+
+            Services.CleanOldFiles();
+            UpdateInfo updateInfo = await Task.Run(() => Services.CheckForUpdates());
+            if (updateInfo.Version != null && updateInfo.Description != null)
+            {
+                UpdateDialog.ShowDialog(updateInfo);
+            }
+        }
+
+        private void Theme_Changed(ApplicationTheme currentTheme, Color systemAccent)
+        {
+           
+        }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            System.Environment.Exit(0);
+        }
+
+        private void MenuItem_Click_1(object sender, RoutedEventArgs e)
+        {
+            this.Show();
+        }
+    }
+}

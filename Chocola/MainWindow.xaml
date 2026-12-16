@@ -1,0 +1,462 @@
+<Window x:Class="Chocola.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+        xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:pages="clr-namespace:Chocola.Pages"
+        xmlns:convert="clr-namespace:Chocola.Convert"
+        xmlns:local="clr-namespace:Chocola"
+        mc:Ignorable="d"
+        ResizeMode="CanMinimize" WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        x:Name="Home"
+        Title="Chocola v0.09.0" Height="600" Width="1000" Tag="v0.09.0"
+        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+        Icon="/Chocola;component/assets/prod.png"
+        Style="{DynamicResource UiWindowNoResize}">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="42" ResizeBorderThickness="0" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
+        <!-- GlassFrameThickness="0" -->
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <SolidColorBrush x:Key="WhiteTxt" Color="#D2F8FBFF" po:Freeze="True" />
+        <SolidColorBrush x:Key="DarkTxt" Color="#FF101820" po:Freeze="True" />
+        <SolidColorBrush x:Key="WhiteIco" Color="#FFF8FBFF" po:Freeze="True" />
+        <SolidColorBrush x:Key="DCEHoverBG" Color="#18000000" po:Freeze="True" />
+        <SolidColorBrush x:Key="DCEPopBG" Color="#94192330" po:Freeze="True" />
+        <Style x:Key="Widget" TargetType="ContentControl">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Grid x:Name="surface" ClipToBounds="True">
+                            <Grid.Clip>
+                                <RectangleGeometry x:Name="clip" Rect="0,0,1024,576" RadiusX="13" RadiusY="13" />
+                            </Grid.Clip>
+                            <Rectangle Margin="-8" IsHitTestVisible="False">
+                                <Rectangle.Fill>
+                                    <ImageBrush x:Name="fx" ViewboxUnits="Absolute" Stretch="Fill" />
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <Border Background="{TemplateBinding Background}" />
+                            <Border Background="#48070B06" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="KbFocus" TargetType="Control">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Control">
+                        <Border BorderBrush="#BFFFFFFF" BorderThickness="0.5" CornerRadius="6"
+                                Margin="1" IsHitTestVisible="False" UseLayoutRounding="False" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DrawingImage x:Key="SettingsIco" po:Freeze="True">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z" />
+                    <DrawingGroup>
+                        <DrawingGroup.Transform>
+                            <RotateTransform Angle="90" CenterX="12" CenterY="12" />
+                        </DrawingGroup.Transform>
+                        <GeometryDrawing Geometry="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                            <GeometryDrawing.Pen>
+                                <Pen Brush="{StaticResource WhiteIco}" Thickness="2" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
+                            </GeometryDrawing.Pen>
+                        </GeometryDrawing>
+                    </DrawingGroup>
+                    <GeometryDrawing>
+                        <GeometryDrawing.Geometry>
+                            <EllipseGeometry Center="12,12" RadiusX="4" RadiusY="4" />
+                        </GeometryDrawing.Geometry>
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="{StaticResource WhiteIco}" Thickness="2" />
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <DrawingImage x:Key="ProfileIco" po:Freeze="True">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z" />
+                    <GeometryDrawing>
+                        <GeometryDrawing.Geometry>
+                            <EllipseGeometry Center="12,7" RadiusX="4" RadiusY="4" />
+                        </GeometryDrawing.Geometry>
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="{StaticResource WhiteIco}" Thickness="2" />
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                    <GeometryDrawing Geometry="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2">
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="{StaticResource WhiteIco}" Thickness="2" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <Style x:Key="BtnStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{StaticResource WhiteTxt}" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource KbFocus}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ControlTemplate.Resources>
+                            <Storyboard x:Key="BtnHoverAnm">
+                                <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity"
+                                                 To="1" Duration="0:0:0.1">
+                                    <DoubleAnimation.EasingFunction>
+                                        <QuadraticEase EasingMode="EaseOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                            <Storyboard x:Key="BtnClickAnm">
+                                <DoubleAnimation Storyboard.TargetName="press" Storyboard.TargetProperty="ScaleX" To="0.96" Duration="0:0:0.06" />
+                                <DoubleAnimation Storyboard.TargetName="press" Storyboard.TargetProperty="ScaleY" To="0.96" Duration="0:0:0.06" />
+                                <DoubleAnimation Storyboard.TargetName="face" Storyboard.TargetProperty="Opacity" To="0.88" Duration="0:0:0.06" />
+                            </Storyboard>
+                            <Storyboard x:Key="BtnUpAnm">
+                                <DoubleAnimation Storyboard.TargetName="press" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.14">
+                                    <DoubleAnimation.EasingFunction>
+                                        <CubicEase EasingMode="EaseOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="press" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.14">
+                                    <DoubleAnimation.EasingFunction>
+                                        <CubicEase EasingMode="EaseOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="face" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.14" />
+                            </Storyboard>
+                        </ControlTemplate.Resources>
+                        <Grid Background="Transparent">
+                            <Grid x:Name="face" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform x:Name="press" />
+                                </Grid.RenderTransform>
+                                <Border x:Name="btn" Background="{TemplateBinding Background}" CornerRadius="6"
+                                        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
+                                <Grid x:Name="hover" Opacity="0" IsHitTestVisible="False">
+                                    <Grid.Clip>
+                                        <RectangleGeometry x:Name="clip" RadiusX="6" RadiusY="6" />
+                                    </Grid.Clip>
+                                    <Rectangle Margin="-8">
+                                        <Rectangle.Fill>
+                                            <ImageBrush x:Name="fx" ViewboxUnits="Absolute" Stretch="Fill" />
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+                                    <Border Background="{StaticResource DCEHoverBG}" CornerRadius="6">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="#FF58A6FF" BlurRadius="16" ShadowDepth="0" Opacity="0.85" />
+                                        </Border.Effect>
+                                    </Border>
+                                </Grid>
+                                <Grid x:Name="down" Opacity="0" IsHitTestVisible="False">
+                                    <Grid.Clip>
+                                        <RectangleGeometry x:Name="downclip" RadiusX="6" RadiusY="6" />
+                                    </Grid.Clip>
+                                    <Rectangle Margin="-8">
+                                        <Rectangle.Fill>
+                                            <ImageBrush x:Name="downfx" ViewboxUnits="Absolute" Stretch="Fill" />
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+                                    <Border Background="{StaticResource DCEHoverBG}" />
+                                </Grid>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard Storyboard="{StaticResource BtnHoverAnm}" />
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity"
+                                                             To="0" Duration="0:0:0.12" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="down" Property="Opacity" Value="1" />
+                                <Setter TargetName="btn" Property="Background" Value="#10000000" />
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard Storyboard="{StaticResource BtnClickAnm}" />
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard Storyboard="{StaticResource BtnUpAnm}" />
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="BtnStyleCube" TargetType="Button" BasedOn="{StaticResource BtnStyle}">
+            <Setter Property="Padding" Value="7,0,7,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ControlTemplate.Resources>
+                            <Storyboard x:Key="CubeHoverAnm">
+                                <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity"
+                                                 To="0.55" Duration="0:0:0.12">
+                                    <DoubleAnimation.EasingFunction>
+                                        <QuadraticEase EasingMode="EaseOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                            <Storyboard x:Key="CubeClickAnm">
+                                <DoubleAnimation Storyboard.TargetName="press" Storyboard.TargetProperty="ScaleX" To="0.97" Duration="0:0:0.06" />
+                                <DoubleAnimation Storyboard.TargetName="press" Storyboard.TargetProperty="ScaleY" To="0.97" Duration="0:0:0.06" />
+                                <DoubleAnimation Storyboard.TargetName="face" Storyboard.TargetProperty="Opacity" To="0.86" Duration="0:0:0.06" />
+                            </Storyboard>
+                            <Storyboard x:Key="CubeUpAnm">
+                                <DoubleAnimation Storyboard.TargetName="press" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.14">
+                                    <DoubleAnimation.EasingFunction>
+                                        <CubicEase EasingMode="EaseOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="press" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.14">
+                                    <DoubleAnimation.EasingFunction>
+                                        <CubicEase EasingMode="EaseOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="face" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.14" />
+                            </Storyboard>
+                        </ControlTemplate.Resources>
+                        <Grid Background="Transparent">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="5" />
+                            <Grid x:Name="hover" Margin="{TemplateBinding BorderThickness}" Opacity="0" IsHitTestVisible="False">
+                                <Grid.Clip>
+                                    <RectangleGeometry x:Name="clip" RadiusX="4" RadiusY="4" />
+                                </Grid.Clip>
+                                <Rectangle Margin="-8">
+                                    <Rectangle.Fill>
+                                        <ImageBrush x:Name="fx" ViewboxUnits="Absolute" Stretch="Fill" />
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Border Background="{StaticResource DCEHoverBG}" CornerRadius="4">
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#FF58A6FF" BlurRadius="16" ShadowDepth="0" Opacity="0.85" />
+                                    </Border.Effect>
+                                </Border>
+                            </Grid>
+                            <Grid x:Name="down" Opacity="0" IsHitTestVisible="False">
+                                <Grid.Clip>
+                                    <RectangleGeometry x:Name="downclip" RadiusX="5" RadiusY="5" />
+                                </Grid.Clip>
+                                <Rectangle Margin="-8">
+                                    <Rectangle.Fill>
+                                        <ImageBrush x:Name="downfx" ViewboxUnits="Absolute" Stretch="Fill" />
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Border Background="{StaticResource DCEHoverBG}" />
+                            </Grid>
+                            <Grid x:Name="face" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform x:Name="press" />
+                                </Grid.RenderTransform>
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
+                            </Grid>
+                            <Border x:Name="btn" CornerRadius="5" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}" IsHitTestVisible="False" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard Storyboard="{StaticResource CubeHoverAnm}" />
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity"
+                                                             To="0" Duration="0:0:0.16" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="down" Property="Opacity" Value="1" />
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard Storyboard="{StaticResource CubeClickAnm}" />
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard Storyboard="{StaticResource CubeUpAnm}" />
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <convert:ImageConvert x:Key="ImageConvert1"/>
+    </Window.Resources>
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding Loaded}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Image Grid.RowSpan="2" x:Name="BackImage" x:FieldModifier="public" Source="Resources/background01.jpg" Stretch="UniformToFill">
+            <Image.Effect>
+                <BlurEffect x:FieldModifier="public" x:Name="WindowBlur"/>
+            </Image.Effect>
+        </Image>
+        <Image Grid.RowSpan="2" Source="Resources/background02.jpg" Stretch="UniformToFill" Opacity="0.2" IsHitTestVisible="False" />
+        <Border Grid.RowSpan="2" Background="#34070B06" IsHitTestVisible="False" />
+
+
+        <Grid Grid.Row="0" Height="42">
+            <StackPanel x:Name="brand" Margin="10,6,0,0" Orientation="Horizontal"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" Height="38" IsHitTestVisible="False">
+                <Image Width="28" Height="28" Source="/Chocola;component/assets/prod.png" />
+                <StackPanel Margin="6,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Chocola" FontSize="13.5"
+                               LineHeight="17" LineStackingStrategy="BlockLineHeight" />
+                    <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                               FontSize="8"
+                               LineHeight="10" LineStackingStrategy="BlockLineHeight" />
+                </StackPanel>
+            </StackPanel>
+            <Border x:Name="ctrl" Height="32" Margin="0,6,8,0"
+                    HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="11">
+                <Grid Margin="2,3,2,3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="34" />
+                        <ColumnDefinition Width="39" />
+                        <ColumnDefinition Width="39" />
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" UseLayoutRounding="False">
+                        <Border CornerRadius="5" IsHitTestVisible="False">
+                            <Border.Clip>
+                                <RectangleGeometry x:Name="lc" RadiusX="5" RadiusY="5" />
+                            </Border.Clip>
+                            <Grid>
+                                <Rectangle Margin="-10">
+                                    <Rectangle.Fill>
+                                        <ImageBrush x:Name="bgblur"
+                                                    ViewboxUnits="Absolute" Stretch="Fill" />
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Border Background="{StaticResource DCEHoverBG}" />
+                            </Grid>
+                        </Border>
+                        <Button x:Name="LoginBtn" Style="{StaticResource BtnStyleCube}"
+                                BorderBrush="#40FFFFFF" BorderThickness="1" Background="#08FFFFFF"
+                                FontFamily="Segoe UI" TextOptions.TextRenderingMode="Auto" TextOptions.TextHintingMode="Auto"
+                                AutomationProperties.Name="Log In">
+                            <StackPanel Orientation="Horizontal" IsHitTestVisible="False">
+                                <Image Source="{StaticResource ProfileIco}" Width="15" Height="15" VerticalAlignment="Center" />
+                                <TextBlock Text="Log In" FontSize="11.5" Margin="4,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <Border Grid.Column="1" Width="1" Height="14" Background="#40FFFFFF"
+                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                            UseLayoutRounding="False" SnapsToDevicePixels="False" IsHitTestVisible="False" />
+                    <Button x:Name="SettingsBtn" Grid.Column="2" Style="{StaticResource BtnStyle}"
+                            AutomationProperties.Name="Settings">
+                        <Image Source="{StaticResource SettingsIco}" Width="16" Height="16" IsHitTestVisible="False" />
+                    </Button>
+                    <Button x:Name="min" Grid.Column="3" Style="{StaticResource BtnStyle}"
+                            AutomationProperties.Name="Minimize">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <i:ChangePropertyAction TargetObject="{Binding ElementName=Home}"
+                                                        PropertyName="WindowState" Value="Minimized" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <Canvas Width="18" Height="18" IsHitTestVisible="False">
+                            <Line X1="4" Y1="9" X2="14" Y2="9" Stroke="{StaticResource WhiteIco}" StrokeThickness="1.6"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </Canvas>
+                    </Button>
+                    <Button x:Name="exit" Grid.Column="4"
+                            AutomationProperties.Name="Close">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <i:CallMethodAction TargetObject="{Binding ElementName=Home}" MethodName="Close" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource BtnStyle}">
+                                <Setter Property="Foreground" Value="{StaticResource WhiteIco}" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#FFFFB0AC" />
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Foreground" Value="#FFFF4545" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <Canvas Width="18" Height="18" IsHitTestVisible="False">
+                            <Line X1="4" Y1="4" X2="14" Y2="14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                            <Line X1="14" Y1="4" X2="4" Y2="14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        </Canvas>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <wpfui:NavigationView
+                Grid.Row="1"
+                HorizontalAlignment="Stretch"
+                Background="Transparent"
+                x:FieldModifier="public"
+                x:Name="MyNavigation"
+                PaneDisplayMode="Left"
+                IsPaneOpen="False">
+            <wpfui:NavigationView.MenuItems>
+                <wpfui:NavigationViewItem Content="首页" Icon="{wpfui:SymbolIcon Home28}" TargetPageType="{x:Type pages:Home}" />
+                <wpfui:NavigationViewItem Content="游戏" Icon="{wpfui:SymbolIcon Games16}" TargetPageType="{x:Type pages:DefaultGame}" />
+                <wpfui:NavigationViewItem Content="服务器" Icon="{wpfui:SymbolIcon Server24}" TargetPageType="{x:Type pages:DefaultServer}" />
+                <wpfui:NavigationViewItem Content="官方公告" Icon="{wpfui:SymbolIcon Note16}" TargetPageType="{x:Type pages:NotifyGamePage}" />
+                <wpfui:NavigationViewItem Content="原神" Icon="{wpfui:SymbolIcon AppGeneric24}" TargetPageType="{x:Type pages:GenshinPage}" />
+                <wpfui:NavigationViewItem Content="设置" Icon="{wpfui:SymbolIcon Settings28}" TargetPageTag="设置" TargetPageType="{x:Type pages:SettingApp}" />
+            </wpfui:NavigationView.MenuItems>
+        </wpfui:NavigationView>
+        <wpfui:SnackbarPresenter
+                x:Name="WindowTitler"
+                Grid.Row="0"
+                x:FieldModifier="public"
+                Grid.RowSpan="2"
+                Grid.Column="1"
+                HorizontalAlignment="Center" 
+                VerticalAlignment="Top" />
+    </Grid>
+</Window>
