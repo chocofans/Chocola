@@ -19,6 +19,7 @@ using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
@@ -26,7 +27,7 @@ using Wpf.Ui.Appearance;
 
 /*  [MainWindow.xaml 的交互逻辑] by BlameTwo
  *  [更新历史]
- *     Version 0.11.90 : 2026/12/17 : 添加更新历史. CDebug函数
+ *     Version 0.12.05 : 2026/12/17 : 添加更新历史. CDebug函数
  *     Version 1.4.5   : 2022/06/16 : WPF版本迁移前的最后一个提交
  */
 
@@ -52,6 +53,14 @@ namespace Chocola
             win = this;
 
             myini = new Launcher_Ini($@"{Resource.docpath}/GSIConfig/Config/LauncherConfig.ini");
+        }
+
+        private void MinimizeCompleted(object sender, System.EventArgs e) => WindowState = WindowState.Minimized;
+        private void CloseCompleted(object sender, System.EventArgs e) => Close();
+
+        private void MainWindow_StateChanged(object sender, System.EventArgs e)
+        {
+            if (WindowState == WindowState.Normal) ((Storyboard)Resources["窗口还原动画"]).Begin(this);
         }
 
         Launcher_Ini myini { get; set; }

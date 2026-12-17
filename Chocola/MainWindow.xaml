@@ -7,7 +7,6 @@
         xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
         xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
-        xmlns:media="clr-namespace:Microsoft.Xaml.Behaviors.Media;assembly=Microsoft.Xaml.Behaviors"
         xmlns:pages="clr-namespace:Chocola.Pages"
         xmlns:convert="clr-namespace:Chocola.Convert"
         xmlns:local="clr-namespace:Chocola"
@@ -15,7 +14,7 @@
         ResizeMode="CanMinimize" WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
-        x:Name="Home"
+        x:Name="Home" StateChanged="MainWindow_StateChanged"
         Title="Chocola v0.11.90" Height="600" Width="1000" Tag="v0.10.30"
         Foreground="{DynamicResource TextFillColorTertiaryBrush}"
         Icon="/chocola;component/assets/prod.png"
@@ -24,6 +23,13 @@
         <shell:WindowChrome CaptionHeight="42" ResizeBorderThickness="0" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
         <!-- GlassFrameThickness="0" -->
     </shell:WindowChrome.WindowChrome>
+    <Window.Template>
+        <ControlTemplate TargetType="Window">
+            <AdornerDecorator>
+                <ContentPresenter />
+            </AdornerDecorator>
+        </ControlTemplate>
+    </Window.Template>
     <Window.Resources>
         <SolidColorBrush x:Key="WhiteTxt" Color="#D2F8FBFF" po:Freeze="True" />
         <SolidColorBrush x:Key="DarkTxt" Color="#FF101820" po:Freeze="True" />
@@ -156,10 +162,7 @@
                                 </Grid.RenderTransform>
                                 <Border x:Name="btn" Background="{TemplateBinding Background}" CornerRadius="6"
                                         BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
-                                <Grid x:Name="hover" Opacity="0" IsHitTestVisible="False">
-                                    <Grid.Clip>
-                                        <RectangleGeometry x:Name="clip" RadiusX="6" RadiusY="6" />
-                                    </Grid.Clip>
+                                <Grid x:Name="hover" ClipToBounds="True" Opacity="0" IsHitTestVisible="False">
                                     <Rectangle Margin="-8">
                                         <Rectangle.Fill>
                                             <ImageBrush x:Name="fx" ViewboxUnits="Absolute" Stretch="Fill" />
@@ -171,16 +174,13 @@
                                         </Border.Effect>
                                     </Border>
                                 </Grid>
-                                <Grid x:Name="down" Opacity="0" IsHitTestVisible="False">
-                                    <Grid.Clip>
-                                        <RectangleGeometry x:Name="downclip" RadiusX="6" RadiusY="6" />
-                                    </Grid.Clip>
+                                <Grid x:Name="down" ClipToBounds="True" Opacity="0" IsHitTestVisible="False">
                                     <Rectangle Margin="-8">
                                         <Rectangle.Fill>
                                             <ImageBrush x:Name="downfx" ViewboxUnits="Absolute" Stretch="Fill" />
                                         </Rectangle.Fill>
                                     </Rectangle>
-                                    <Border Background="{StaticResource DCEHoverBG}" />
+                                    <Border Background="{StaticResource DCEHoverBG}" CornerRadius="5" />
                                 </Grid>
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
                             </Grid>
@@ -250,10 +250,7 @@
                         </ControlTemplate.Resources>
                         <Grid Background="Transparent">
                             <Border Background="{TemplateBinding Background}" CornerRadius="5" />
-                            <Grid x:Name="hover" Margin="{TemplateBinding BorderThickness}" Opacity="0" IsHitTestVisible="False">
-                                <Grid.Clip>
-                                    <RectangleGeometry x:Name="clip" RadiusX="4" RadiusY="4" />
-                                </Grid.Clip>
+                            <Grid x:Name="hover" ClipToBounds="True" Margin="{TemplateBinding BorderThickness}" Opacity="0" IsHitTestVisible="False">
                                 <Rectangle Margin="-8">
                                     <Rectangle.Fill>
                                         <ImageBrush x:Name="fx" ViewboxUnits="Absolute" Stretch="Fill" />
@@ -265,16 +262,13 @@
                                     </Border.Effect>
                                 </Border>
                             </Grid>
-                            <Grid x:Name="down" Opacity="0" IsHitTestVisible="False">
-                                <Grid.Clip>
-                                    <RectangleGeometry x:Name="downclip" RadiusX="5" RadiusY="5" />
-                                </Grid.Clip>
+                            <Grid x:Name="down" ClipToBounds="True" Opacity="0" IsHitTestVisible="False">
                                 <Rectangle Margin="-8">
                                     <Rectangle.Fill>
                                         <ImageBrush x:Name="downfx" ViewboxUnits="Absolute" Stretch="Fill" />
                                     </Rectangle.Fill>
                                 </Rectangle>
-                                <Border Background="{StaticResource DCEHoverBG}" />
+                                <Border Background="{StaticResource DCEHoverBG}" CornerRadius="5" />
                             </Grid>
                             <Grid x:Name="face" RenderTransformOrigin="0.5,0.5">
                                 <Grid.RenderTransform>
@@ -333,7 +327,7 @@
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
         </Storyboard>
-        <Storyboard x:Key="WindowMinimizeAnim" FillBehavior="Stop">
+        <Storyboard x:Key="WindowMinimizeAnim" Completed="MinimizeCompleted">
             <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.26" AccelerationRatio="1" />
             <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" To="0.32" Duration="0:0:0.26">
                 <DoubleAnimation.EasingFunction>
@@ -369,7 +363,7 @@
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
         </Storyboard>
-        <Storyboard x:Key="WindowCloseAnim">
+        <Storyboard x:Key="WindowCloseAnim" Completed="CloseCompleted">
             <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
             <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" To="0.90" Duration="0:0:0.22">
                 <DoubleAnimation.EasingFunction>
@@ -389,36 +383,23 @@
         </Storyboard>
         <convert:ImageConvert x:Key="ImageConvert1"/>
     </Window.Resources>
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+            <BeginStoryboard Storyboard="{StaticResource WindowOpenAnim}" />
+        </EventTrigger>
+        <EventTrigger RoutedEvent="Button.Click" SourceName="min">
+            <BeginStoryboard Storyboard="{StaticResource WindowMinimizeAnim}" />
+        </EventTrigger>
+        <EventTrigger RoutedEvent="Button.Click" SourceName="exit">
+            <BeginStoryboard Storyboard="{StaticResource WindowCloseAnim}" />
+        </EventTrigger>
+    </Window.Triggers>
     <i:Interaction.Triggers>
         <i:EventTrigger EventName="Loaded">
             <i:InvokeCommandAction Command="{Binding Loaded}"/>
-            <media:ControlStoryboardAction Storyboard="{StaticResource WindowOpenAnim}" ControlStoryboardOption="Play" />
         </i:EventTrigger>
-        <i:EventTrigger EventName="StateChanged">
-            <i:Interaction.Behaviors>
-                <i:ConditionBehavior>
-                    <i:ConditionalExpression>
-                        <i:ComparisonCondition LeftOperand="{Binding WindowState, ElementName=Home}" RightOperand="{x:Static WindowState.Normal}" />
-                    </i:ConditionalExpression>
-                </i:ConditionBehavior>
-            </i:Interaction.Behaviors>
-            <media:ControlStoryboardAction Storyboard="{StaticResource 窗口还原动画}" ControlStoryboardOption="Play" />
-        </i:EventTrigger>
-        <i:EventTrigger SourceName="min" EventName="Click">
-            <media:ControlStoryboardAction Storyboard="{StaticResource WindowMinimizeAnim}" ControlStoryboardOption="Play" />
-        </i:EventTrigger>
-        <i:EventTrigger SourceName="exit" EventName="Click">
-            <media:ControlStoryboardAction Storyboard="{StaticResource WindowCloseAnim}" ControlStoryboardOption="Play" />
-        </i:EventTrigger>
-        <media:StoryboardCompletedTrigger Storyboard="{StaticResource WindowMinimizeAnim}">
-            <i:ChangePropertyAction TargetObject="{Binding ElementName=Home}"
-                                    PropertyName="WindowState" Value="Minimized" />
-        </media:StoryboardCompletedTrigger>
-        <media:StoryboardCompletedTrigger Storyboard="{StaticResource WindowCloseAnim}">
-            <i:CallMethodAction TargetObject="{Binding ElementName=Home}" MethodName="Close" />
-        </media:StoryboardCompletedTrigger>
     </i:Interaction.Triggers>
-    <Grid x:Name="WindowSurface" RenderTransformOrigin="0.5,0.5">
+    <Grid x:Name="WindowSurface" Background="{Binding Background, ElementName=Home}" RenderTransformOrigin="0.5,0.5">
         <Grid.RenderTransform>
             <TransformGroup>
                 <ScaleTransform x:Name="WindowScale" ScaleX="1" ScaleY="1" />
@@ -462,9 +443,6 @@
                     </Grid.ColumnDefinitions>
                     <Grid Grid.Column="0" UseLayoutRounding="False">
                         <Border CornerRadius="5" IsHitTestVisible="False">
-                            <Border.Clip>
-                                <RectangleGeometry x:Name="lc" RadiusX="5" RadiusY="5" />
-                            </Border.Clip>
                             <Grid>
                                 <Rectangle Margin="-10">
                                     <Rectangle.Fill>
@@ -472,7 +450,7 @@
                                                     ViewboxUnits="Absolute" Stretch="Fill" />
                                     </Rectangle.Fill>
                                 </Rectangle>
-                                <Border Background="{StaticResource DCEHoverBG}" />
+                                <Border Background="{StaticResource DCEHoverBG}" CornerRadius="5" />
                             </Grid>
                         </Border>
                         <Button x:Name="LoginBtn" Style="{StaticResource BtnStyleCube}"

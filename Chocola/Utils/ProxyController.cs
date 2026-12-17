@@ -14,7 +14,7 @@ using Titanium.Web.Proxy.Models;
 
 /*  [代理管理器]
  *  [更新历史]
- *     Version 0.11.90 : 2026/12/17 : 新增域名, 稍后再重做
+ *     Version 0.12.05 : 2026/12/17 : 新增域名, 稍后再重做
  */
 
 namespace Chocola.Utils
