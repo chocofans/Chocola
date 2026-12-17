@@ -16,7 +16,7 @@
         AllowsTransparency="True"
         Background="Transparent"
         x:Name="Home"
-        Title="Chocola v0.10.24" Height="600" Width="1000" Tag="v0.10.24"
+        Title="Chocola v0.10.30" Height="600" Width="1000" Tag="v0.10.30"
         Foreground="{DynamicResource TextFillColorTertiaryBrush}"
         Icon="/chocola;component/assets/prod.png"
         Style="{DynamicResource UiWindowNoResize}">
@@ -315,52 +315,73 @@
         </Style>
 
 
-        <Storyboard x:Key="WindowOpenAnim">
-            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.38">
+        <Storyboard x:Key="WindowOpenAnim" FillBehavior="Stop">
+            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.32" />
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" From="0.90" To="1" Duration="0:0:0.32">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.88" To="1" Duration="0:0:0.38">
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" From="0.84" To="1" Duration="0:0:0.32">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.88" To="1" Duration="0:0:0.38">
+            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" From="20" To="0" Duration="0:0:0.32">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
         </Storyboard>
-        <Storyboard x:Key="WindowMinimizeAnim">
-            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.24">
+        <Storyboard x:Key="WindowMinimizeAnim" FillBehavior="Stop">
+            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.26" AccelerationRatio="1" />
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" To="0.32" Duration="0:0:0.26">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" To="0.92" Duration="0:0:0.24">
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" To="0.14" Duration="0:0:0.26">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" To="0.92" Duration="0:0:0.24">
+            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" To="252" Duration="0:0:0.26">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseIn" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+        <Storyboard x:Key="窗口还原动画" FillBehavior="Stop">
+            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.30" DecelerationRatio="1" />
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" From="0.32" To="1" Duration="0:0:0.30">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" From="0.14" To="1" Duration="0:0:0.30">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" From="252" To="0" Duration="0:0:0.30">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
         </Storyboard>
         <Storyboard x:Key="WindowCloseAnim">
-            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.24">
+            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" To="0.90" Duration="0:0:0.22">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" To="0.92" Duration="0:0:0.24">
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" To="0.84" Duration="0:0:0.22">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" To="0.92" Duration="0:0:0.24">
+            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" To="20" Duration="0:0:0.22">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
@@ -371,6 +392,17 @@
     <i:Interaction.Triggers>
         <i:EventTrigger EventName="Loaded">
             <i:InvokeCommandAction Command="{Binding Loaded}"/>
+            <media:ControlStoryboardAction Storyboard="{StaticResource WindowOpenAnim}" ControlStoryboardOption="Play" />
+        </i:EventTrigger>
+        <i:EventTrigger EventName="StateChanged">
+            <i:Interaction.Behaviors>
+                <i:ConditionBehavior>
+                    <i:ConditionalExpression>
+                        <i:ComparisonCondition LeftOperand="{Binding WindowState, ElementName=Home}" RightOperand="{x:Static WindowState.Normal}" />
+                    </i:ConditionalExpression>
+                </i:ConditionBehavior>
+            </i:Interaction.Behaviors>
+            <media:ControlStoryboardAction Storyboard="{StaticResource 窗口还原动画}" ControlStoryboardOption="Play" />
         </i:EventTrigger>
         <i:EventTrigger SourceName="min" EventName="Click">
             <media:ControlStoryboardAction Storyboard="{StaticResource WindowMinimizeAnim}" ControlStoryboardOption="Play" />
@@ -388,19 +420,11 @@
     </i:Interaction.Triggers>
     <Grid x:Name="WindowSurface" RenderTransformOrigin="0.5,0.5">
         <Grid.RenderTransform>
-            <ScaleTransform x:Name="WindowScale" ScaleX="1" ScaleY="1" />
+            <TransformGroup>
+                <ScaleTransform x:Name="WindowScale" ScaleX="1" ScaleY="1" />
+                <TranslateTransform x:Name="窗口位移" Y="0" />
+            </TransformGroup>
         </Grid.RenderTransform>
-        <Grid.Style>
-            <Style TargetType="Grid">
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="Normal">
-                        <DataTrigger.EnterActions>
-                            <BeginStoryboard Storyboard="{StaticResource WindowOpenAnim}" />
-                        </DataTrigger.EnterActions>
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-        </Grid.Style>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition/>
