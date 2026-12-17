@@ -35,10 +35,15 @@ namespace Chocola
 {
     public partial class MainWindow : Window
     {
+        internal const string CurVersion = "0.12.09";
+        internal const string CurVersionExt = CurVersion + ".0";
+
         public static Window win { get; set; }
         public MainWindow()
         {
             InitializeComponent();
+            Tag = "v" + CurVersion;
+            Title = "Chocola " + Tag;
             //过滤证书
             ServicePointManager.ServerCertificateValidationCallback = (sender, cert, chain, error) =>
             {

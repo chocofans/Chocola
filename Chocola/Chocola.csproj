@@ -20,7 +20,10 @@
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
     <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>0.11.90.0</ApplicationVersion>
+    <_LauncherSource>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\MainWindow.xaml.cs'))</_LauncherSource>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($(_LauncherSource), 'const\s+string\s+CurVersion\s*=\s*"(\d+\.\d+\.\d+)"').Groups[1].Value)</Version>
+    <_LauncherSource />
+    <ApplicationVersion>$(Version).0</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
@@ -154,5 +157,14 @@
     <Delete Files="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\image.png" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\image.png')" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config" DestinationFolder="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola_data" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config')" />
     <Delete Files="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config')" />
+  </Target>
+  <Target Name="UseLauncherManifest" BeforeTargets="PrepareForBuild" DependsOnTargets="SetLauncherManifestVersion" Condition="'$(TargetFramework)' != ''">
+    <PropertyGroup>
+      <ApplicationManifest>$(IntermediateOutputPath)Chocola.manifest</ApplicationManifest>
+    </PropertyGroup>
+  </Target>
+  <Target Name="SetLauncherManifestVersion" Inputs="app.manifest;MainWindow.xaml.cs;Chocola.csproj" Outputs="$(IntermediateOutputPath)Chocola.manifest">
+    <Copy SourceFiles="app.manifest" DestinationFiles="$(IntermediateOutputPath)Chocola.manifest" />
+    <XmlPoke XmlInputPath="$(IntermediateOutputPath)Chocola.manifest" Query="/*[local-name()='assembly']/*[local-name()='assemblyIdentity']/@version" Value="$(ApplicationVersion)" />
   </Target>
 </Project>
