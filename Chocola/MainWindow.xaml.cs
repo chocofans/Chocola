@@ -1,3 +1,4 @@
+#define chocola_debug
 using Chocola.Model;
 using Chocola.Utils;
 using Chocola.Update;
@@ -23,11 +24,14 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Wpf.Ui.Appearance;
 
+/*  [MainWindow.xaml 的交互逻辑] by BlameTwo
+ *  [更新历史]
+ *     Version 0.11.90 : 2026/12/17 : 添加更新历史. CDebug函数
+ *     Version 1.4.5   : 2022/06/16 : WPF版本迁移前的最后一个提交
+ */
+
 namespace Chocola
 {
-    /// <summary>
-    /// MainWindow.xaml 的交互逻辑
-    /// </summary>
     public partial class MainWindow : Window
     {
         public static Window win { get; set; }
@@ -80,7 +84,7 @@ namespace Chocola
             }
             else
             {
-                if(Themes =="Auto")
+                if (Themes == "Auto")
                     Wpf.Ui.Appearance.SystemThemeWatcher.Watch(this, Wpf.Ui.Controls.WindowBackdropType.None, true);
                 else
                 {
@@ -88,8 +92,8 @@ namespace Chocola
                         Themes == "Dark" ? ApplicationTheme.Dark : ApplicationTheme.Light,
                         Wpf.Ui.Controls.WindowBackdropType.None, true);
                 }
-                
-                
+
+
                 BackImage.Opacity = double.Parse(myini.IniReadValue("Style", "Tran"));
                 WindowBlur.Radius = double.Parse(myini.IniReadValue("Style", "Blur"));
                 try
@@ -131,7 +135,7 @@ namespace Chocola
 
         private void Theme_Changed(ApplicationTheme currentTheme, Color systemAccent)
         {
-           
+
         }
 
         private void MenuItem_Click(object sender, RoutedEventArgs e)
@@ -143,5 +147,23 @@ namespace Chocola
         {
             this.Show();
         }
+
+    #if chocola_debug
+        private static bool CDebugDisplay = false;
+        //private static int CDebugEff = 0; //每块玻璃面板
+
+        public static void SwitchDebugInfo()
+        {
+            //if ((CDebugDisplay) && (CDebugEff < 128)) return;
+            //if ((!CDebugDisplay) && (CDebugEff > 128)) return;
+
+            CDebugDisplay = !CDebugDisplay;
+        }
+
+        public static bool IsDebugMode()
+        {
+            return CDebugDisplay;
+        }
+    #endif
     }
 }

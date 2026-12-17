@@ -16,7 +16,7 @@
         AllowsTransparency="True"
         Background="Transparent"
         x:Name="Home"
-        Title="Chocola v0.10.30" Height="600" Width="1000" Tag="v0.10.30"
+        Title="Chocola v0.11.90" Height="600" Width="1000" Tag="v0.10.30"
         Foreground="{DynamicResource TextFillColorTertiaryBrush}"
         Icon="/chocola;component/assets/prod.png"
         Style="{DynamicResource UiWindowNoResize}">

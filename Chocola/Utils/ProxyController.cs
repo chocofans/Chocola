@@ -12,6 +12,11 @@ using Titanium.Web.Proxy;
 using Titanium.Web.Proxy.EventArguments;
 using Titanium.Web.Proxy.Models;
 
+/*  [代理管理器]
+ *  [更新历史]
+ *     Version 0.11.90 : 2026/12/17 : 新增域名, 稍后再重做
+ */
+
 namespace Chocola.Utils
 { 
     //public static class Global
@@ -112,12 +117,28 @@ namespace Chocola.Utils
 
 
 
+        private static readonly string[] proxyRedirect =
+        {
+        ".yuanshen.com",
+        ".hoyoverse.com",
+        ".mihoyo.com",
+        ".yuanshen.com:12401",
+        ".zenlesszonezero.com",
+        ".honkaiimpact3.com",
+        ".bhsr.com",
+        ".starrails.com",
+        ".kurogame.net",
+        ".kurogame-service.com",
+        ".kurogame.com",
+        ".g3.proletariat.com",
+        ".honkaiimpact3.com",
+        ".bh3.com"
+        };
+
         private static async Task OnBeforeTunnelConnectRequest(object sender, TunnelConnectSessionEventArgs e)
         {
             string hostname = e.WebSession.Request.RequestUri.Host;
-            if (hostname.EndsWith(".yuanshen.com") |
-               hostname.EndsWith(".hoyoverse.com") |
-               hostname.EndsWith(".mihoyo.com") | hostname.EndsWith(fakeHost))
+            if (proxyRedirect.Any(domain => hostname.EndsWith(domain)) | hostname.EndsWith(fakeHost))
             {
                 e.DecryptSsl = true;
             }
