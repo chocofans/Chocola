@@ -18,7 +18,9 @@
         Title="Chocola" Height="600" Width="1000"
         Foreground="{DynamicResource TextFillColorTertiaryBrush}"
         Icon="/chocola;component/assets/prod.png"
-        Style="{DynamicResource UiWindowNoResize}">
+        Style="{DynamicResource UiWindowNoResize}"
+>
+    
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="42" ResizeBorderThickness="0" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
         <!-- GlassFrameThickness="0" -->
@@ -309,75 +311,84 @@
         </Style>
 
 
-        <Storyboard x:Key="WindowOpenAnim" FillBehavior="Stop">
-            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.32" />
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" From="0.90" To="1" Duration="0:0:0.32">
+        <Storyboard x:Key="WindowOpenAnim">
+            <BooleanAnimationUsingKeyFrames Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="IsHitTestVisible">
+                <DiscreteBooleanKeyFrame KeyTime="0:0:1.46" Value="True" />
+            </BooleanAnimationUsingKeyFrames>
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" From="0.96" To="1" BeginTime="0:0:1" Duration="0:0:0.52">
+                <DoubleAnimation.EasingFunction>
+                    <QuadraticEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" From="0.96" To="1" BeginTime="0:0:1" Duration="0:0:0.52">
+                <DoubleAnimation.EasingFunction>
+                    <QuadraticEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" From="10" To="0" BeginTime="0:0:1" Duration="0:0:0.46">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" From="0.84" To="1" Duration="0:0:0.32">
+            <DoubleAnimation Storyboard.TargetName="bg" Storyboard.TargetProperty="Opacity" From="0" To="1" BeginTime="0:0:1.08" Duration="0:0:0.42">
+                <DoubleAnimation.EasingFunction>
+                    <QuadraticEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="ctrl" Storyboard.TargetProperty="Opacity" From="0" To="1" BeginTime="0:0:1.46" Duration="0:0:0.22">
+                <DoubleAnimation.EasingFunction>
+                    <QuadraticEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="brand" Storyboard.TargetProperty="Opacity" From="0" To="1" BeginTime="0:0:1.46" Duration="0:0:0.22">
+                <DoubleAnimation.EasingFunction>
+                    <QuadraticEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="mark" Storyboard.TargetProperty="Opacity" To="0" BeginTime="0:0:1" Duration="0:0:0.22">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" From="20" To="0" Duration="0:0:0.32">
+            <DoubleAnimation Storyboard.TargetName="MarkScale" Storyboard.TargetProperty="ScaleX" From="0.9" To="1" BeginTime="0:0:1.02" Duration="0:0:0.36">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-        </Storyboard>
-        <Storyboard x:Key="WindowMinimizeAnim" Completed="MinimizeCompleted">
-            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.26" AccelerationRatio="1" />
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" To="0.32" Duration="0:0:0.26">
-                <DoubleAnimation.EasingFunction>
-                    <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-            </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" To="0.14" Duration="0:0:0.26">
-                <DoubleAnimation.EasingFunction>
-                    <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-            </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" To="252" Duration="0:0:0.26">
-                <DoubleAnimation.EasingFunction>
-                    <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-            </DoubleAnimation>
-        </Storyboard>
-        <Storyboard x:Key="窗口还原动画" FillBehavior="Stop">
-            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.30" DecelerationRatio="1" />
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" From="0.32" To="1" Duration="0:0:0.30">
-                <DoubleAnimation.EasingFunction>
-                    <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-            </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" From="0.14" To="1" Duration="0:0:0.30">
-                <DoubleAnimation.EasingFunction>
-                    <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-            </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" From="252" To="0" Duration="0:0:0.30">
+            <DoubleAnimation Storyboard.TargetName="MarkScale" Storyboard.TargetProperty="ScaleY" From="0.9" To="1" BeginTime="0:0:1.02" Duration="0:0:0.36">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
         </Storyboard>
         <Storyboard x:Key="WindowCloseAnim" Completed="CloseCompleted">
-            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleX" To="0.90" Duration="0:0:0.22">
+            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="WindowScale" Storyboard.TargetProperty="ScaleY" To="0.84" Duration="0:0:0.22">
+        </Storyboard>
+        <Storyboard x:Key="WindowMinimizeAnim" Completed="MinimizeCompleted">
+            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.16">
+                <DoubleAnimation.EasingFunction>
+                    <QuadraticEase EasingMode="EaseIn" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" To="10" Duration="0:0:0.16">
                 <DoubleAnimation.EasingFunction>
                     <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" To="20" Duration="0:0:0.22">
+        </Storyboard>
+        <Storyboard x:Key="窗口还原动画">
+            <DoubleAnimation Storyboard.TargetName="WindowSurface" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.2">
                 <DoubleAnimation.EasingFunction>
-                    <CubicEase EasingMode="EaseIn" />
+                    <QuadraticEase EasingMode="EaseOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="窗口位移" Storyboard.TargetProperty="Y" From="10" To="0" Duration="0:0:0.2">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
         </Storyboard>
@@ -399,28 +410,38 @@
             <i:InvokeCommandAction Command="{Binding Loaded}"/>
         </i:EventTrigger>
     </i:Interaction.Triggers>
-    <Grid x:Name="WindowSurface" Background="{Binding Background, ElementName=Home}" RenderTransformOrigin="0.5,0.5">
+    <Grid x:Name="WindowSurface" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
+        <Grid.Clip>
+            <RectangleGeometry Rect="0,0,1000,600" RadiusX="14" RadiusY="14" />
+        </Grid.Clip>
         <Grid.RenderTransform>
             <TransformGroup>
-                <ScaleTransform x:Name="WindowScale" ScaleX="1" ScaleY="1" />
-                <TranslateTransform x:Name="窗口位移" Y="0" />
+                <ScaleTransform x:Name="WindowScale" ScaleX="0.96" ScaleY="0.96" />
+                <TranslateTransform x:Name="窗口位移" Y="10" />
             </TransformGroup>
         </Grid.RenderTransform>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <Image Grid.RowSpan="2" x:Name="BackImage" x:FieldModifier="public" Source="assets/background01.jpg" Stretch="UniformToFill">
-            <Image.Effect>
-                <BlurEffect x:FieldModifier="public" x:Name="WindowBlur"/>
-            </Image.Effect>
-        </Image>
-        <Image Grid.RowSpan="2" Source="assets/background02.jpg" Stretch="UniformToFill" Opacity="0.2" IsHitTestVisible="False" />
-        <Border Grid.RowSpan="2" Background="#34070B06" IsHitTestVisible="False" />
-
+        <Grid x:Name="bg" Grid.RowSpan="2" Opacity="0" Background="{DynamicResource ApplicationBackgroundBrush}">
+            <Image x:Name="BackImage" x:FieldModifier="public" Source="assets/background01.jpg" Stretch="UniformToFill">
+                <Image.Effect>
+                    <BlurEffect x:FieldModifier="public" x:Name="WindowBlur"/>
+                </Image.Effect>
+            </Image>
+            <Image Source="assets/background02.jpg" Stretch="UniformToFill" Opacity="0.2" IsHitTestVisible="False" />
+            <Border Background="#34070B06" IsHitTestVisible="False" />
+        </Grid>
+        <TextBlock x:Name="mark" Grid.RowSpan="2" Text="Chocola" Foreground="White" Margin="12"
+                   HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
+            <TextBlock.RenderTransform>
+                <ScaleTransform x:Name="MarkScale" ScaleX="0.9" ScaleY="0.9" />
+            </TextBlock.RenderTransform>
+        </TextBlock>
 
         <Grid Grid.Row="0" Height="42">
-            <StackPanel x:Name="brand" Margin="10,6,0,0" Orientation="Horizontal"
+            <StackPanel x:Name="brand" Opacity="0" Margin="10,6,0,0" Orientation="Horizontal"
                         HorizontalAlignment="Left" VerticalAlignment="Top" Height="38" IsHitTestVisible="False">
                 <Image Width="28" Height="28" Source="/chocola;component/assets/prod.png" />
                 <StackPanel Margin="6,0,0,0" VerticalAlignment="Center">
@@ -431,7 +452,7 @@
                                LineHeight="10" LineStackingStrategy="BlockLineHeight" />
                 </StackPanel>
             </StackPanel>
-            <Border x:Name="ctrl" Height="32" Margin="0,6,8,0"
+            <Border x:Name="ctrl" Opacity="0" Height="32" Margin="0,6,8,0"
                     HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="11">
                 <Grid Margin="2,3,2,3">
                     <Grid.ColumnDefinitions>
@@ -510,6 +531,7 @@
                 Background="Transparent"
                 x:FieldModifier="public"
                 x:Name="MyNavigation"
+                Opacity="{Binding Opacity, ElementName=ctrl}"
                 PaneDisplayMode="Left"
                 IsPaneOpen="False">
             <wpfui:NavigationView.Resources>

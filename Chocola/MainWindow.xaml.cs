@@ -23,6 +23,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+
 using Wpf.Ui.Appearance;
 
 /*  [MainWindow.xaml 的交互逻辑] by BlameTwo
@@ -35,7 +36,7 @@ namespace Chocola
 {
     public partial class MainWindow : Window
     {
-        internal const string CurVersion = "0.12.09";
+        internal const string CurVersion = "0.12.20";
         internal const string CurVersionExt = CurVersion + ".0";
 
         public static Window win { get; set; }
@@ -94,6 +95,7 @@ namespace Chocola
                 ApplicationThemeManager.Apply(
                         Themes == "Dark" ? ApplicationTheme.Dark : ApplicationTheme.Light,
                         Wpf.Ui.Controls.WindowBackdropType.None, true);
+                RestoreTransparency();
                 return;
             }
             else
@@ -107,7 +109,7 @@ namespace Chocola
                         Wpf.Ui.Controls.WindowBackdropType.None, true);
                 }
 
-
+                RestoreTransparency();
                 BackImage.Opacity = double.Parse(myini.IniReadValue("Style", "Tran"));
                 WindowBlur.Radius = double.Parse(myini.IniReadValue("Style", "Blur"));
                 try
@@ -149,7 +151,14 @@ namespace Chocola
 
         private void Theme_Changed(ApplicationTheme currentTheme, Color systemAccent)
         {
+            Dispatcher.InvokeAsync(RestoreTransparency);
+        }
 
+        private void RestoreTransparency()
+        {
+            Background = Brushes.Transparent;
+            if (PresentationSource.FromVisual(this) is System.Windows.Interop.HwndSource source)
+                source.CompositionTarget.BackgroundColor = Colors.Transparent;
         }
 
         private void MenuItem_Click(object sender, RoutedEventArgs e)
