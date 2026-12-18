@@ -5,7 +5,12 @@ namespace Chocola.Update
     [XmlRoot("UpdateInfo")]
     public struct UpdateInfo
     {
-        public string Version;
+        [XmlElement("Version")]
+        public string[] Versions;
+
+        [XmlIgnore]
+        public string Version => Versions is { Length: > 0 } ? Versions[^1]?.Trim() : null;
+
         public string Description;
         public string PackageUrl;
         

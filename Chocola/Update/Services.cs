@@ -9,7 +9,8 @@ namespace Chocola.Update
     public static class Services
     {
         public static readonly string LandingPageUrl =
-            "https://raw.githubusercontent.com/chocofans/Chocola/master/";
+            "https://raw.githubusercontent.com/chocofans/Chocola/beta-main/";
+        //or "https://raw.githubusercontent.com/chocofans/Chocola/beta-dev/";
 
         public static readonly string UpdateUrl = LandingPageUrl + "UpdateInfo.xml";
 
@@ -23,7 +24,8 @@ namespace Chocola.Update
                     XmlSerializer serializer = new XmlSerializer(typeof(UpdateInfo));
                     UpdateInfo updateInfo = (UpdateInfo)serializer.Deserialize(new StringReader(updateInfoFile));
 
-                    if (updateInfo.Version != VersionInfo.Core)
+                    if (Version.TryParse(updateInfo.Version, out var latest) &&
+                        Version.TryParse(VersionInfo.Core, out var current) && latest > current)
                     {
                         return updateInfo;
                     }

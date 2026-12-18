@@ -1,4 +1,13 @@
+<!--
+==============================================
+[请将最新更新放在列表的最下方!]
+[Please plase the latest version at the Bottom of the XML!]
+===============================================
+-->
+
 <UpdateInfo>
-  <Version>0.10.30</Version>
+  <Version>0.09.00</Version> <!--2026.12.14@11:10--> <!--Init Ver-->
+  <Version>0.10.30</Version> <!--2026.12.16-->
   <Version>0.11.90</Version>
+  <Version>0.12.21</Version> <!--2026.12.17@21:23--> <!--补丁动画, 0.12.09, 0.12.05-->
 </UpdateInfo>
