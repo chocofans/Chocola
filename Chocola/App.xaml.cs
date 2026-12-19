@@ -30,10 +30,6 @@ namespace Chocola
                 return;
             }
 
-    #if chocola_debug
-            System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
-    #endif
-
             base.OnStartup(e);
         }
 

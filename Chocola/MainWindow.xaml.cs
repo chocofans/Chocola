@@ -36,7 +36,7 @@ namespace Chocola
 {
     public partial class MainWindow : Window
     {
-        internal const string CurVersion = "0.12.60";
+        internal const string CurVersion = "0.12.89";
         internal const string CurVersionExt = CurVersion + ".0";
 
         public static Window win { get; set; }
@@ -117,6 +117,7 @@ namespace Chocola
                 RestoreTransparency();
                 BackImage.Opacity = double.Parse(myini.IniReadValue("Style", "Tran"));
                 WindowBlur.Radius = double.Parse(myini.IniReadValue("Style", "Blur"));
+                if (WindowBlur.Radius == 0) BackImage.Effect = null;
                 try
                 {
                     var bitmap = new BitmapImage(new Uri(myini.IniReadValue("Style", "BackImage")));

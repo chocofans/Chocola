@@ -427,7 +427,7 @@
         <Grid x:Name="bg" Grid.RowSpan="2" Opacity="0" Background="{DynamicResource ApplicationBackgroundBrush}">
             <Image x:Name="BackImage" x:FieldModifier="public" Stretch="UniformToFill">
                 <Image.Source>
-                    <BitmapImage UriSource="assets/background01.jpg" DecodePixelWidth="1920" />
+                    <BitmapImage UriSource="pack://siteoforigin:,,,/chocola_data/background01.jpg" DecodePixelWidth="1920" />
                 </Image.Source>
                 <Image.Effect>
                     <BlurEffect x:FieldModifier="public" x:Name="WindowBlur"/>
