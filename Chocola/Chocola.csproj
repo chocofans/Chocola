@@ -9,7 +9,6 @@
     <ApplicationIcon>assets\prod.ico</ApplicationIcon>
     <WarningLevel>4</WarningLevel>
     <IsWebBootstrapper>false</IsWebBootstrapper>
-    <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
     <UpdateEnabled>false</UpdateEnabled>
@@ -31,13 +30,20 @@
     <UseWindowsForms>true</UseWindowsForms>
     <UseWPF>true</UseWPF>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
-    <Platforms>AnyCPU;x86</Platforms>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <WarningLevel>0</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
-    <WarningLevel>0</WarningLevel>
+    <Platforms>AnyCPU;x64</Platforms>
+    <Configurations>Dev;Live;DevPortable;LivePortable</Configurations>
+    <LauncherConfiguration Condition="'$(PublishProfile)' != ''">$(PublishProfile.Replace('Launcher', ''))</LauncherConfiguration>
+    <LauncherConfiguration Condition="'$(LauncherConfiguration)' == ''">$(Configuration)</LauncherConfiguration>
+    <LauncherConfiguration Condition="'$(LauncherConfiguration)' == 'Debug'">Dev</LauncherConfiguration>
+    <LauncherConfiguration Condition="'$(LauncherConfiguration)' == 'Release'">Live</LauncherConfiguration>
+    <Configuration>$(LauncherConfiguration)</Configuration>
+    <PublishProfile Condition="'$(PublishProfile)' == ''">Launcher$(LauncherConfiguration)</PublishProfile>
+    <PublishProfileFullPath>$(MSBuildProjectDirectory)\Properties\$(PublishProfile).pubxml</PublishProfileFullPath>
+    <LauncherDir>$(MSBuildProjectDirectory)\bin\$(PublishProfile)\$(TargetFramework)\</LauncherDir>
+    <LauncherAssetPath Condition="!$(PublishProfile.EndsWith('Portable'))">chocola_data\</LauncherAssetPath>
+    <OutputPath>obj\build\$(Configuration)\</OutputPath>
+    <PublishRelease>false</PublishRelease>
+    <BuildInParallel>false</BuildInParallel>
   </PropertyGroup>
   <PropertyGroup>
     <TargetZone>Custom</TargetZone>
@@ -47,13 +53,6 @@
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
-    <OutputPath>bin\x64\Debug\</OutputPath>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
-    <OutputPath>bin\x64\Release\</OutputPath>
-    <Optimize>false</Optimize>
   </PropertyGroup>
   <PropertyGroup>
     <ManifestCertificateThumbprint>8359BBD31036690FA264D42B1D2BE6342E5ECDBB</ManifestCertificateThumbprint>
@@ -65,11 +64,13 @@
     <SignManifests>false</SignManifests>
     <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <Optimize>False</Optimize>
+  <PropertyGroup Condition="'$(LauncherConfiguration)' == 'Dev' or '$(LauncherConfiguration)' == 'DevPortable'">
+    <WarningLevel>0</WarningLevel>
+    <DefineConstants>$(DefineConstants);DEBUG;chocola_debug</DefineConstants>
+    <DebugSymbols>true</DebugSymbols>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x86'">
-    <Optimize>False</Optimize>
+  <PropertyGroup Condition="'$(LauncherConfiguration)' == 'Live' or '$(LauncherConfiguration)' == 'LivePortable'">
+    <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Dialogs\**" />
@@ -101,27 +102,15 @@
     <Resource Include="assets\prod.png" />
   </ItemGroup>
   <ItemGroup>
-    <BootstrapperPackage Include=".NETFramework,Version=v4.8">
-      <Visible>False</Visible>
-      <ProductName>Microsoft .NET Framework 4.8 %28x86 和 x64%29</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-  </ItemGroup>
-  <ItemGroup>
     <Content Include="assets\prod.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <CopyToPublishDirectory>Always</CopyToPublishDirectory>
-      <TargetPath>chocola_data\prod.ico</TargetPath>
+      <TargetPath>$(LauncherAssetPath)prod.ico</TargetPath>
     </Content>
     <Content Include="assets\image.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <CopyToPublishDirectory>Always</CopyToPublishDirectory>
-      <TargetPath>chocola_data\image.png</TargetPath>
+      <TargetPath>$(LauncherAssetPath)image.png</TargetPath>
     </Content>
   </ItemGroup>
   <ItemGroup>
@@ -131,8 +120,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <PropertyGroup>
-    <PublishSingleFile>true</PublishSingleFile>
-    <SelfContained>false</SelfContained>
+    <PublishTrimmed>false</PublishTrimmed>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
   </PropertyGroup>
@@ -143,20 +131,24 @@
       </ResolvedFileToPublish>
     </ItemGroup>
   </Target>
-  <Target Name="StageLauncherBuild" BeforeTargets="Build" Condition="'$(DesignTimeBuild)' != 'true' and '$(ChocolaStagingPublish)' != 'true'">
-    <ItemGroup>
-      <_ChocolaTargetFramework Include="$(TargetFrameworks)" Condition="'$(TargetFramework)' == ''" />
-      <_ChocolaTargetFramework Include="$(TargetFramework)" Condition="'$(TargetFramework)' != ''" />
-    </ItemGroup>
-    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="StageLauncherBuildForFramework" Properties="Configuration=$(Configuration);Platform=$(Platform);TargetFramework=%(_ChocolaTargetFramework.Identity);IsCrossTargetingBuild=false" />
+  <Target Name="StageLauncher" AfterTargets="Build" Condition="'$(TargetFramework)' != '' and '$(DesignTimeBuild)' != 'true' and '$(_IsPublishing)' != 'true'">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish" Properties="Configuration=$(Configuration);TargetFramework=$(TargetFramework);NoBuild=true;_IsPublishing=true" />
   </Target>
-  <Target Name="StageLauncherBuildForFramework" Condition="'$(TargetFramework)' != '' and '$(DesignTimeBuild)' != 'true' and '$(ChocolaStagingPublish)' != 'true'">
-    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Publish" Properties="Configuration=$(Configuration);Platform=$(Platform);TargetFramework=$(TargetFramework);IsCrossTargetingBuild=false;RuntimeIdentifier=win-x64;SelfContained=false;PublishSingleFile=true;IncludeNativeLibrariesForSelfExtract=true;CopyOutputSymbolsToPublishDirectory=false;ChocolaStagingPublish=true;PublishDir=$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\" />
-    <MakeDir Directories="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola_data;$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\games" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\image.png" DestinationFolder="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola_data" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\image.png')" />
-    <Delete Files="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\image.png" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\image.png')" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config" DestinationFolder="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola_data" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config')" />
-    <Delete Files="$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config" Condition="Exists('$(MSBuildProjectDirectory)\bin\LauncherBuild\$(Configuration)\$(TargetFramework)\chocola.dll.config')" />
+  <Target Name="FinishLauncher" AfterTargets="Publish" Condition="'$(TargetFramework)' != '' and ('$(PublishDir)' == '$(LauncherDir)' or '$(PublishDir)' == '$(LauncherDir)chocola_data\')">
+    <MakeDir Directories="$(LauncherDir)games;$(LauncherDir)chocola_data" />
+    <Move SourceFiles="$(PublishDir)chocola.dll.config" DestinationFolder="$(LauncherDir)chocola_data" Condition="'$(SelfContained)' != 'true' and Exists('$(PublishDir)chocola.dll.config')" />
+    <CreateAppHost Condition="'$(SelfContained)' == 'true'" AppHostSourcePath="$(AppHostSourcePath)" AppHostDestinationPath="$(LauncherDir)$(AssemblyName).exe" AppBinaryName="chocola_data\$(AssemblyName).dll" IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')" WindowsGraphicalUserInterface="true" />
+    <Delete Files="$(PublishDir)$(AssemblyName).exe" Condition="'$(SelfContained)' == 'true' and Exists('$(LauncherDir)$(AssemblyName).exe')" />
+    <PropertyGroup>
+      <RuntimeMajor>$([System.Version]::Parse($(TargetFrameworkVersion.TrimStart('v'))).Major)</RuntimeMajor>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(SelfContained)' != 'true'">
+      <_InstallRuntime Include="@echo off" />
+      <_InstallRuntime Include="winget install --id Microsoft.DotNet.DesktopRuntime.$(RuntimeMajor) --exact --source winget --architecture x64" />
+      <_InstallRuntime Include="winget install --id Microsoft.DotNet.AspNetCore.$(RuntimeMajor) --exact --source winget --architecture x64" />
+      <_InstallRuntime Include="pause" />
+    </ItemGroup>
+    <WriteLinesToFile Condition="'$(SelfContained)' != 'true'" File="$(LauncherDir)InstallRuntimes.cmd" Overwrite="true" Lines="@(_InstallRuntime)" />
   </Target>
   <Target Name="UseLauncherManifest" BeforeTargets="PrepareForBuild" DependsOnTargets="SetLauncherManifestVersion" Condition="'$(TargetFramework)' != ''">
     <PropertyGroup>

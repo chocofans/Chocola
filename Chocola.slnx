@@ -1,11 +1,11 @@
 <Solution>
   <Configurations>
+    <BuildType Name="Dev" />
+    <BuildType Name="Live" />
+    <BuildType Name="DevPortable" />
+    <BuildType Name="LivePortable" />
     <Platform Name="Any CPU" />
-    <Platform Name="arm64" />
     <Platform Name="x64" />
-    <Platform Name="x86" />
   </Configurations>
-  <Project Path="Chocola/Chocola.csproj">
-    <Platform Solution="*|x86" Project="x86" />
-  </Project>
+  <Project Path="Chocola/Chocola.csproj" />
 </Solution>

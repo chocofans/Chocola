@@ -1,4 +1,3 @@
-#define chocola_debug
 using Chocola.Model;
 using Chocola.Utils;
 using Chocola.Update;
@@ -28,6 +27,7 @@ using Wpf.Ui.Appearance;
 
 /*  [MainWindow.xaml 的交互逻辑] by BlameTwo
  *  [更新历史]
+ *     Version 0.12.48 : 2024/06/17 : 
  *     Version 0.12.05 : 2026/12/17 : 添加更新历史. CDebug函数
  *     Version 1.4.5   : 2022/06/16 : WPF版本迁移前的最后一个提交
  */
@@ -36,7 +36,7 @@ namespace Chocola
 {
     public partial class MainWindow : Window
     {
-        internal const string CurVersion = "0.12.21";
+        internal const string CurVersion = "0.12.48";
         internal const string CurVersionExt = CurVersion + ".0";
 
         public static Window win { get; set; }
@@ -57,6 +57,11 @@ namespace Chocola
             Loaded += MainWindow_UpdateCheck;
             Loaded += MainWindow_Opened;
             win = this;
+
+    #if chocola_debug
+            SwitchDebugInfo();
+            Closed += (sender, e) => CompositionTarget.Rendering -= DebugProc;
+    #endif
 
             myini = new Launcher_Ini($@"{Resource.docpath}/GSIConfig/Config/LauncherConfig.ini");
         }
@@ -173,7 +178,13 @@ namespace Chocola
 
     #if chocola_debug
         private static bool CDebugDisplay = false;
+        private static int CDebugFPS = 0;
+        private static double CDebugMem = 0;
         //private static int CDebugEff = 0; //每块玻璃面板
+
+        private int CDebugFrame = 0;
+        private long CDebugTime = 0;
+        private TimeSpan CDebugLast = TimeSpan.MinValue;
 
         public static void SwitchDebugInfo()
         {
@@ -181,11 +192,76 @@ namespace Chocola
             //if ((!CDebugDisplay) && (CDebugEff > 128)) return;
 
             CDebugDisplay = !CDebugDisplay;
+
+            if (win is MainWindow wnd)
+            {
+                if (CDebugDisplay)
+                {
+                    wnd.CDebugFrame = 0;
+                    wnd.CDebugTime = Environment.TickCount64;
+                    wnd.CDebugLast = TimeSpan.MinValue;
+                    wnd.DebugInfo.Visibility = Visibility.Visible;
+                    CompositionTarget.Rendering += wnd.DebugProc;
+                }
+                else
+                {
+                    CompositionTarget.Rendering -= wnd.DebugProc;
+                    wnd.DebugInfo.Visibility = Visibility.Collapsed;
+                }
+            }
         }
 
         public static bool IsDebugMode()
         {
             return CDebugDisplay;
+        }
+
+        private void DebugProc(object sender, System.EventArgs e)
+        {
+            TimeSpan time = ((RenderingEventArgs)e).RenderingTime;
+
+            if (CDebugLast == time) return;
+
+            CDebugLast = time;
+            CDebugFrame++;
+
+            long now = Environment.TickCount64;
+            long diff = now - CDebugTime;
+
+            if (diff < 1000) return;
+
+            CDebugFPS   = (int)Math.Round(CDebugFrame * 1000.0 / diff);
+            CDebugMem   = Environment.WorkingSet / 1048576.0;
+            CDebugFrame = 0;
+            CDebugTime  = now;
+
+            DebugDraw();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DebugDraw()
+        {
+            DebugMem.Text = CDebugMem.ToString("F1") + " MB";
+            DebugFPS.Text = CDebugFPS.ToString();
+
+            DebugMem.FontSize = CDebugMem >= 500 ? 18 : 14;
+
+            //其配色方案与《原神》开发版本相似
+            if      (CDebugMem >= 500) DebugMem.Foreground = Brushes.HotPink;
+            else if (CDebugMem >= 300) DebugMem.Foreground = Brushes.Red;
+            else if (CDebugMem >= 215) DebugMem.Foreground = Brushes.Orange;
+            else if (CDebugMem >= 125) DebugMem.Foreground = Brushes.Yellow;
+            else if (CDebugMem >= 90)  DebugMem.Foreground = Brushes.Lime;
+            else if (CDebugMem >= 60)  DebugMem.Foreground = Brushes.LightSkyBlue;
+            else                       DebugMem.Foreground = Brushes.DodgerBlue;
+
+            if      (CDebugFPS >= 45) DebugFPS.Foreground = Brushes.Lime;
+            else if (CDebugFPS >= 38) DebugFPS.Foreground = Brushes.Yellow;
+            else if (CDebugFPS >= 32) DebugFPS.Foreground = Brushes.Orange;
+            else if (CDebugFPS >= 25) DebugFPS.Foreground = Brushes.Red;
+            else                      DebugFPS.Foreground = Brushes.HotPink;
         }
     #endif
     }
