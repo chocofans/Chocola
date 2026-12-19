@@ -425,12 +425,14 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
         <Grid x:Name="bg" Grid.RowSpan="2" Opacity="0" Background="{DynamicResource ApplicationBackgroundBrush}">
-            <Image x:Name="BackImage" x:FieldModifier="public" Source="assets/background01.jpg" Stretch="UniformToFill">
+            <Image x:Name="BackImage" x:FieldModifier="public" Stretch="UniformToFill">
+                <Image.Source>
+                    <BitmapImage UriSource="assets/background01.jpg" DecodePixelWidth="1920" />
+                </Image.Source>
                 <Image.Effect>
                     <BlurEffect x:FieldModifier="public" x:Name="WindowBlur"/>
                 </Image.Effect>
             </Image>
-            <Image Source="assets/background02.jpg" Stretch="UniformToFill" Opacity="0.2" IsHitTestVisible="False" />
             <Border Background="#34070B06" IsHitTestVisible="False" />
         </Grid>
         <TextBlock x:Name="mark" Grid.RowSpan="2" Text="Chocola" Foreground="White" Margin="12"

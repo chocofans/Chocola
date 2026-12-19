@@ -98,7 +98,6 @@
   <ItemGroup>
     <Resource Include="assets\iconfont.ttf" />
     <Resource Include="assets\background01.jpg" />
-    <Resource Include="assets\background02.jpg" />
     <Resource Include="assets\prod.png" />
   </ItemGroup>
   <ItemGroup>
