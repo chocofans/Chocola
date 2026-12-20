@@ -443,8 +443,8 @@
         </TextBlock>
 
         <Grid Grid.Row="0" Height="42">
-            <StackPanel x:Name="brand" Opacity="0" Margin="10,6,0,0" Orientation="Horizontal"
-                        HorizontalAlignment="Left" VerticalAlignment="Top" Height="38" IsHitTestVisible="False">
+            <StackPanel x:Name="brand" Opacity="0" Margin="10,0,0,0" Orientation="Horizontal"
+                        HorizontalAlignment="Left" VerticalAlignment="Center" Height="38" IsHitTestVisible="False">
                 <Image Width="28" Height="28" Source="/chocola;component/assets/prod.png" />
                 <StackPanel Margin="6,0,0,0" VerticalAlignment="Center">
                     <TextBlock Text="Chocola" FontSize="13.5"
@@ -538,6 +538,7 @@
                 IsPaneOpen="False">
             <wpfui:NavigationView.Resources>
                 <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#00000000" />
+                <SolidColorBrush x:Key="LeftNavigationViewSeparatorBrush" Color="Transparent" />
             </wpfui:NavigationView.Resources>
             <wpfui:NavigationView.MenuItems>
                 <wpfui:NavigationViewItem Content="首页" Icon="{wpfui:SymbolIcon Home28}" TargetPageType="{x:Type pages:Home}" />
