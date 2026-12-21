@@ -35,7 +35,7 @@ namespace Chocola.Utils
 
         public static bool _IsRun
         {
-            get { return proxyServer.ProxyRunning; }
+            get { return proxyServer?.ProxyRunning == true; }
             set { IsRun = value; }
         }
 
@@ -82,30 +82,30 @@ namespace Chocola.Utils
 
         public static void Stop()
         {
+            var server = System.Threading.Interlocked.Exchange(ref proxyServer, null);
+            if (server == null) return;
+
+            var endpoint = explicitEndPoint;
+            explicitEndPoint = null;
+
             try
             {
-                explicitEndPoint.BeforeTunnelConnectRequest -= OnBeforeTunnelConnectRequest;
-                proxyServer.BeforeRequest -= OnRequest;
+                if (endpoint != null)
+                    endpoint.BeforeTunnelConnectRequest -= OnBeforeTunnelConnectRequest;
+
+                server.BeforeRequest -= OnRequest;
                 //proxyServer.BeforeResponse -= OnResponse;
-                proxyServer.ServerCertificateValidationCallback -= OnCertificateValidation;
+                server.ServerCertificateValidationCallback -= OnCertificateValidation;
 
                 // proxyServer.ClientCertificateSelectionCallback -= OnCertificateSelection;
 
-            }catch (Exception ex)
-            {
-
+                if (server.ProxyRunning)
+                    server.Stop();
             }
             finally
             {
-                if (proxyServer.ProxyRunning)
-                {
-                    proxyServer.Stop();
-                }
-                else
-                {
-                }
+                server.Dispose();
             }
-
         }
 
         public static void UninstallCertificate()

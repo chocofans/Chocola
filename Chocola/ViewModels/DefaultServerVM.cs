@@ -26,10 +26,10 @@ namespace Chocola.ViewModels
             var cfgpath = myini.IniReadValue("MyLanucherConfig", "ProxyPath");
             //if (File.Exists)
             ProxyJson xml = new ProxyJson(cfgpath);
-            AddServer = new RelayCommand(() =>
+            AddServer = new AsyncRelayCommand(async () =>
             {
                 var add = new AddServer();
-                add.ShowDialog();
+                await add.ShowDialogAsync();
             });
             Loaded = new RelayCommand(() =>
             {
@@ -71,7 +71,7 @@ namespace Chocola.ViewModels
         }
 
 
-        public RelayCommand AddServer { get; set; }
+        public AsyncRelayCommand AddServer { get; set; }
         public RelayCommand Loaded { get; set; }
         public RelayCommand Unloaded { get; set; }
         public RelayCommand Start { get; set; }

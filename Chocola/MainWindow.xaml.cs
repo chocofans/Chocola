@@ -36,7 +36,7 @@ namespace Chocola
 {
     public partial class MainWindow : Window
     {
-        internal const string CurVersion = "0.13.50";
+        internal const string CurVersion = "0.14.19";
         internal const string CurVersionExt = CurVersion + ".0";
 
         public static Window win { get; set; }
