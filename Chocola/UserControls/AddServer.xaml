@@ -23,7 +23,7 @@
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
         <TextBlock FontSize="30"
-                   Text="新建连接"
+                   Text="{DynamicResource Text.NewConnection}"
                    HorizontalAlignment="Center"
                    Margin="0 20 0 0"
                    Grid.ColumnSpan="2"/>
@@ -37,12 +37,12 @@
 
             </wpfui:SymbolIcon>
         </wpfui:Button>
-        <TextBlock Text="名称：" 
+        <TextBlock Text="{DynamicResource Text.Name}"
                    HorizontalAlignment="Left"
                    VerticalAlignment="Center" 
                    FontSize="15"
                    Grid.Row="1" Margin="32,0,0,0"/>
-        <TextBlock Text="地址："
+        <TextBlock Text="{DynamicResource Text.Address}"
                    HorizontalAlignment="Left"
                    VerticalAlignment="Center"
                    FontSize="15"
@@ -51,7 +51,7 @@
                       Click="Button_Click"
                       Grid.ColumnSpan="2"
                       HorizontalAlignment="Center" Padding="20 10"
-                      Content="添加"  />
+                      Content="{DynamicResource Text.Add}"  />
         <TextBox 
                    x:Name="NameText" Grid.Row="1" VerticalAlignment="Center" Margin="82,0,24,0" Grid.ColumnSpan="2" />
         <TextBox 

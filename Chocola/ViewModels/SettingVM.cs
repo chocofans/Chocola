@@ -42,7 +42,7 @@ namespace Chocola.ViewModels
             {
                 Microsoft.Win32.OpenFileDialog open = new Microsoft.Win32.OpenFileDialog()
                 {
-                    Title = "选择一张图片"
+                    Title = TextMap.Get("SelectImage")
                 };
                 if(open.ShowDialog() == true)
                 {
@@ -128,7 +128,7 @@ namespace Chocola.ViewModels
                 ProxyController.fakeHost = "127.0.0.1";
                 ProxyController.Start();
                 ProxyController.Stop();
-                TipWindow.Show("修复完毕", "请尝试打开浏览器并验证，如果还是不行，请先卸载证书，随后再次修复！", Wpf.Ui.Controls.SymbolRegular.Earth16);
+                TipWindow.Show(TextMap.Get("Repaired"), TextMap.Get("Verify"), Wpf.Ui.Controls.SymbolRegular.Earth16);
             });
 
             _IsMica = System.Convert.ToBoolean(myini.IniReadValue("Style", "IsMica"));
@@ -141,8 +141,8 @@ namespace Chocola.ViewModels
 
                     if(version.IndexOf("11") != -1)   //为真的时候的条件
                     {
-                        TipWindow.Show("Win11以下计算机不支持开启Mica"
-                            , "当前只能使用图片背景哦！",
+                        TipWindow.Show(TextMap.Get("NoMica")
+                            , TextMap.Get("OnlyImage"),
                             Wpf.Ui.Controls.SymbolRegular.Eraser20);
                         isMica = false;
                     }
@@ -203,25 +203,25 @@ namespace Chocola.ViewModels
         {
             string swstr;
             if (str is ComboBoxItem)
-                swstr = (str as ComboBoxItem).Content.ToString();
+                swstr = (str as ComboBoxItem).Tag.ToString();
             else
                 swstr = str.ToString();
             switch (swstr)
             {
-                case "跟随系统":
+                case "Auto":
                     MainWindow main = (System.Windows.Application.Current.MainWindow as MainWindow);
                     Wpf.Ui.Appearance.SystemThemeWatcher.Watch(main, Wpf.Ui.Controls.WindowBackdropType.None, true);
                     myini.IniWriteValue("Style", "Theme", "Auto");
                     _ColorSelect = 0;
                     break;
-                case "浅色":
+                case "Light":
                     Wpf.Ui.Appearance.ApplicationThemeManager.Apply(
                     ApplicationTheme.Light,
                     Wpf.Ui.Controls.WindowBackdropType.None,
                     true);
                     myini.IniWriteValue("Style", "Theme", "Light");
                     break;
-                case "深色":
+                case "Dark":
                     Wpf.Ui.Appearance.ApplicationThemeManager.Apply(
                     ApplicationTheme.Dark,
                     Wpf.Ui.Controls.WindowBackdropType.None,
@@ -267,12 +267,12 @@ namespace Chocola.ViewModels
         private void selectpath()
         {
             FolderBrowserDialog openfolder = new FolderBrowserDialog();
-            openfolder.Description = "选择游戏文件夹";
+            openfolder.Description = TextMap.Get("SelectFolder");
             if(openfolder.ShowDialog() == DialogResult.OK)
             {
                 if (!(File.Exists(Path.Combine(openfolder.SelectedPath, "GenshinImpact.exe")) | File.Exists(Path.Combine(openfolder.SelectedPath, "YuanShen.exe"))))
                 {
-                    TipWindow.Show("找不到游戏文件", "注意：是原神游戏的运行目录而不是官方启动器的运行目录哦！", Wpf.Ui.Controls.SymbolRegular.ErrorCircle24);
+                    TipWindow.Show(TextMap.Get("MissingGame"), TextMap.Get("GameHelp"), Wpf.Ui.Controls.SymbolRegular.ErrorCircle24);
                 }
                 else
                 {

@@ -1,0 +1,31 @@
+<TextMap>
+    <Text Key="Language">Język</Text>
+    <Text Key="Home">Strona główna</Text>
+    <Text Key="Game">Gra</Text>
+    <Text Key="Servers">Serwery</Text>
+    <Text Key="Notices">Ogłoszenia</Text>
+    <Text Key="Genshin">Genshin Impact</Text>
+    <Text Key="Login">Zaloguj się</Text>
+    <Text Key="Start">Uruchom grę</Text>
+    <Text Key="Launch">Uruchom grę</Text>
+    <Text Key="GameSettings">Ustawienia gry</Text>
+    <Text Key="Region">Serwer</Text>
+    <Text Key="Resolution">Rozdzielczość</Text>
+    <Text Key="Window">Tryb okna</Text>
+    <Text Key="Fullscreen">Pełny ekran</Text>
+    <Text Key="Borderless">Bez ramek</Text>
+    <Text Key="Browse">Przeglądaj</Text>
+    <Text Key="Folder">Folder gry</Text>
+    <Text Key="System">Systemowy</Text>
+    <Text Key="Light">Jasny</Text>
+    <Text Key="Dark">Ciemny</Text>
+    <Text Key="Color">Motyw</Text>
+    <Text Key="Effects">Wygląd</Text>
+    <Text Key="Background">Tło</Text>
+    <Text Key="Change">Zmień</Text>
+    <Text Key="Cancel">Anuluj</Text>
+    <Text Key="Refresh">Odśwież</Text>
+    <Text Key="Add">Dodaj</Text>
+    <Text Key="Connect">Połącz</Text>
+    <Text Key="Updates">Aktualizacje</Text>
+</TextMap>

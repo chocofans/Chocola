@@ -42,11 +42,11 @@ namespace Chocola.Convert
             {
                 case "Ongoing":
                     {
-                        return "未完成";
+                        return TextMap.Get("Incomplete");
                     }
                 case "Finished":
                     {
-                        return "完成";
+                        return TextMap.Get("Complete");
                     }
                 default:
                     return false;
@@ -55,11 +55,11 @@ namespace Chocola.Convert
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if(System.Convert.ToString(value) == "完成")
+            if(System.Convert.ToString(value) == TextMap.Get("Complete"))
             {
                 return "Finished";
             }
-            else if(System.Convert.ToString(value) == "未完成")
+            else if(System.Convert.ToString(value) == TextMap.Get("Incomplete"))
             {
                 return "Ongoing";
             }

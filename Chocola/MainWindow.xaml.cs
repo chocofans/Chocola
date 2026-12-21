@@ -27,7 +27,7 @@ using Wpf.Ui.Appearance;
 
 /*  [MainWindow.xaml 的交互逻辑] by BlameTwo
  *  [更新历史]
- *     Version 0.12.48 : 2024/06/17 : 
+ *     Version 0.13.45 : 2026/12/20 : 版本号
  *     Version 0.12.05 : 2026/12/17 : 添加更新历史. CDebug函数
  *     Version 1.4.5   : 2022/06/16 : WPF版本迁移前的最后一个提交
  */
@@ -36,7 +36,7 @@ namespace Chocola
 {
     public partial class MainWindow : Window
     {
-        internal const string CurVersion = "0.12.98";
+        internal const string CurVersion = "0.13.50";
         internal const string CurVersionExt = CurVersion + ".0";
 
         public static Window win { get; set; }

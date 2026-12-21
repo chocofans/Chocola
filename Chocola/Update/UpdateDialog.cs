@@ -10,8 +10,8 @@ namespace Chocola.Update
         {
             info = updateInfo;
             MessageBoxResult result = MessageBox.Show(
-                string.Format("Latest version: {0}, current version: {1}\n\n{2}", info.Version, VersionInfo.Core, info.Description),
-                "An update for Chocola is available", //Chocola 有更新可用
+                string.Format(TextMap.Get("Versions"), info.Version, VersionInfo.Core, info.Description),
+                TextMap.Get("UpdateAvailable"), //Chocola 有更新可用
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Information);
 

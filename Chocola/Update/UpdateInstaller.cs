@@ -37,7 +37,7 @@ namespace Chocola.Update
             }
             catch (Exception exception)
             {
-                MessageBox.Show(exception.Message, "Update failed", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(exception.Message, TextMap.Get("UpdateFailed"), MessageBoxButton.OK, MessageBoxImage.Error);
                 Process.Start(new ProcessStartInfo(Environment.ProcessPath)
                 {
                     WorkingDirectory = AppContext.BaseDirectory,

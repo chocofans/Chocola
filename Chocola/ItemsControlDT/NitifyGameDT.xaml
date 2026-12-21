@@ -9,7 +9,7 @@
              xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:convert="clr-namespace:Chocola.Convert"
     HorizontalAlignment="Stretch"
              Background="Transparent"
-             ToolTipService.ToolTip="双击打开详情"
+             ToolTipService.ToolTip="{DynamicResource Text.Details}"
              MouseDoubleClick="UserControl_MouseDoubleClick"
     
              d:DesignHeight="450" d:DesignWidth="800">
@@ -60,7 +60,7 @@
                     VerticalAlignment="Top"
                     Grid.Row="1" Margin="10" Text="{Binding title}" FontSize="15" FontWeight="Bold" Foreground="White"/>
                 <TextBlock Grid.Row="2" Margin="10" Foreground="White">
-                    <Run Text="时间："/>
+                    <Run Text="{DynamicResource Text.Time}"/>
                     <Run Text="{Binding Start_time}" FontSize="10"/>
                     <Run Text="--"/>
                     <Run Text="{Binding End_time}"/>

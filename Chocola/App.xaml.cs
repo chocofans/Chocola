@@ -18,6 +18,7 @@ namespace Chocola
     {
         protected override void OnStartup(StartupEventArgs e)
         {
+            TextMap.Initialize();
             AppDomain currentDomain = AppDomain.CurrentDomain;
             // 当前作用域出现未捕获异常时，使用MyHandler函数响应事件
             //currentDomain.UnhandledException += new UnhandledExceptionEventHandler(MyHandler);
@@ -41,7 +42,7 @@ namespace Chocola
             Exception e = (Exception)args.ExceptionObject;
             Console.WriteLine("UnHandled Exception Caught : " + e.Message);
             Console.WriteLine("Runtime terminating: {0}", args.IsTerminating);
-            MessageBox.Show(e.Message + "\n" + e.StackTrace, "程序崩溃了,已生成日志：err.log！");
+            MessageBox.Show(e.Message + "\n" + e.StackTrace, TextMap.Get("Crash"));
             System.IO.File.WriteAllText("err.log", e.Message + e.StackTrace);
 
         }

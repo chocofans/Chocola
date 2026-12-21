@@ -96,6 +96,7 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Properties\TextMap_*.xml" LogicalName="Chocola.%(Filename)%(Extension)" />
     <Resource Include="assets\iconfont.ttf" />
     <Content Include="assets\background01.jpg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" TargetPath="chocola_data\background01.jpg" />
     <Resource Include="assets\prod.png" />

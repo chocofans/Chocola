@@ -10,7 +10,7 @@
         <wpfui:CardControl VerticalAlignment="Center" HorizontalAlignment="Center" >
                 <StackPanel >
                     <TextBlock 
-                        Text="未检测到Cookie，请点击下面按钮去添加"
+                        Text="{DynamicResource Text.NoCookie}"
                         FontFamily="微软雅黑"
                         FontSize="25"/>
                     <wpfui:Button
@@ -18,7 +18,7 @@
                         VerticalAlignment="Center"
                         Margin="0 15 0 0"
                         HorizontalAlignment="Center" 
-                        Content="Go!"
+                        Content="{DynamicResource Text.Go}"
                         Icon="WebAsset20"/>
                 </StackPanel>
             </wpfui:CardControl>

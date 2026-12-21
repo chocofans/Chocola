@@ -17,18 +17,18 @@
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
                 <TextBlock FontFamily="等线" FontWeight="Bold" Foreground="{DynamicResource AccentFillColorDefaultBrush}"
-                       FontSize="25" HorizontalAlignment="Center"><Run Text="欢迎使用原神启动器"/><Run Language="zh-cn" Text="!"/></TextBlock>
+                       FontSize="25" HorizontalAlignment="Center"><Run Text="{DynamicResource Text.Welcome}"/><Run Language="zh-cn" Text="!"/></TextBlock>
                 <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0 10 0 0">
                     <wpfui:HyperlinkButton Content="GitHub" Icon="{wpfui:SymbolIcon WebAsset24}" HorizontalAlignment="Center"  />
                     <TextBlock
                         Margin="0 10 0 0"
                         HorizontalAlignment="Center" >
-                        <Run Text="本项目联机功能推荐使用基于Grasscutter的服务器"/>
+                        <Run Text="{DynamicResource Text.Recommend}"/>
                         <Run Language="zh-cn" Text="!"/></TextBlock>
                     <!--<Run Language="en-us" Text="!"/></TextBlock>-->
 
                     <TextBlock
-                        Text="Enjoy it！"
+                        Text="{DynamicResource Text.Enjoy}"
                         FontSize="15"
                         Margin="0 10 0 0"
                         HorizontalAlignment="Center" />

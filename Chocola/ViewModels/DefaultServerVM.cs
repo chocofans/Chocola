@@ -42,7 +42,7 @@ namespace Chocola.ViewModels
             CloseProxy = new RelayCommand(() =>
             {
                 //在本体发送消息，就直接调用方法
-                Receive(new ServerStuatePorxy() { State = ServerStuate.Stop, Message = "关闭服务器", Proxy = null });
+                Receive(new ServerStuatePorxy() { State = ServerStuate.Stop, Message = TextMap.Get("Stop"), Proxy = null });
             });
             Start = new RelayCommand(async () =>
             {
@@ -50,11 +50,11 @@ namespace Chocola.ViewModels
                 string a = await startAgument.GO(myini.GetAgument());
                 if (a == "1")
                 {
-                    TipWindow.Show("游戏已经启动", "从外部启动游戏成功！如果出现闪退请检查游戏文件夹", Wpf.Ui.Controls.SymbolRegular.CheckmarkCircle24);
+                    TipWindow.Show(TextMap.Get("Started"), TextMap.Get("StartedHelp"), Wpf.Ui.Controls.SymbolRegular.CheckmarkCircle24);
                 }
                 else
                 {
-                    TipWindow.Show("游戏启动失败", "请检查游戏路径是否设置正确", Wpf.Ui.Controls.SymbolRegular.ErrorCircle24);
+                    TipWindow.Show(TextMap.Get("StartError"), TextMap.Get("CheckPath"), Wpf.Ui.Controls.SymbolRegular.ErrorCircle24);
                 };
             });
         }
@@ -125,11 +125,11 @@ namespace Chocola.ViewModels
                         {
                             ProxyController.Start();
                             _DialogShow = true;
-                            (System.Windows.Application.Current.MainWindow as MainWindow).Title = "服务已经连接";
-                            TipWindow.Show("代理启动成功", "如果无法连接请联系服务器管理人员", Wpf.Ui.Controls.SymbolRegular.CalendarMail16);
+                            (System.Windows.Application.Current.MainWindow as MainWindow).Title = TextMap.Get("ServiceConnected");
+                            TipWindow.Show(TextMap.Get("ProxyStarted"), TextMap.Get("Contact"), Wpf.Ui.Controls.SymbolRegular.CalendarMail16);
                             break;
                         };
-                        TipWindow.Show("服务器无法连接", "请刷新服务器是否可用", Wpf.Ui.Controls.SymbolRegular.ErrorCircle24);
+                        TipWindow.Show(TextMap.Get("ServerError"), TextMap.Get("Retry"), Wpf.Ui.Controls.SymbolRegular.ErrorCircle24);
                         break;
                     }
                 case ServerStuate.Stop:
@@ -138,13 +138,13 @@ namespace Chocola.ViewModels
                         _DialogShow = false;
                         ProxyController.Stop();
                         Proxy = null;
-                        (System.Windows.Application.Current.MainWindow as MainWindow).Title = "服务器切断连接";
+                        (System.Windows.Application.Current.MainWindow as MainWindow).Title = TextMap.Get("Disconnected");
                         break;
                     }
                 case ServerStuate.Pause:
                     {
 
-                        (System.Windows.Application.Current.MainWindow as MainWindow).Title = "服务器状态不知";
+                        (System.Windows.Application.Current.MainWindow as MainWindow).Title = TextMap.Get("Unknown");
                         //服务器未知状态
                         break;
                     }

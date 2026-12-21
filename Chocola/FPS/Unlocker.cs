@@ -60,7 +60,7 @@ namespace Chocola.FPS
         {
             if (!Environment.Is64BitProcess)
             {
-                throw new InvalidOperationException("无法在32位进程中使用 Unlocker");
+                throw new InvalidOperationException(TextMap.Get("Bitness"));
             }
 
             if (targetFPS < 30 || targetFPS > 2000)

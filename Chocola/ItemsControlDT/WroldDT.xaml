@@ -41,7 +41,7 @@
                         <RowDefinition/>
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Margin="5 0 0 0" FontSize="13" VerticalAlignment="Top">
-                        <Run Text="声望等级:" />
+                        <Run Text="{DynamicResource Text.Reputation}" />
                         <Run Text="{Binding Level}"/>
                     </TextBlock>
                     <TextBlock 
@@ -67,7 +67,7 @@
                                 <Image Width="25" Height='25' Source="{Binding Icon}"/>
                                 <TextBlock VerticalAlignment="Center" >
                                     <Run Text="{Binding Name}"/>
-                                    <Run Text="："/>
+                                    <Run Text="{DynamicResource Text.Colon}"/>
                                     <Run Text="{Binding Level}"/>
                                 </TextBlock>
                             </StackPanel>

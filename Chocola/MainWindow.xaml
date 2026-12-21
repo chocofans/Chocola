@@ -425,6 +425,9 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
         <Grid x:Name="bg" Grid.RowSpan="2" Opacity="0" Background="{DynamicResource ApplicationBackgroundBrush}">
+            <Grid.CacheMode>
+                <BitmapCache RenderAtScale="0.75" />
+            </Grid.CacheMode>
             <Image x:Name="BackImage" x:FieldModifier="public" Stretch="UniformToFill">
                 <Image.Source>
                     <BitmapImage UriSource="pack://siteoforigin:,,,/chocola_data/background01.jpg" DecodePixelWidth="1920" />
@@ -482,7 +485,7 @@
                                 AutomationProperties.Name="Log In">
                             <StackPanel Orientation="Horizontal" IsHitTestVisible="False">
                                 <Image Source="{StaticResource ProfileIco}" Width="15" Height="15" VerticalAlignment="Center" />
-                                <TextBlock Text="Log In" FontSize="11.5" Margin="4,0,0,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Text.Login}" FontSize="11.5" Margin="4,0,0,0" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
                     </Grid>
@@ -541,11 +544,11 @@
                 <SolidColorBrush x:Key="LeftNavigationViewSeparatorBrush" Color="Transparent" />
             </wpfui:NavigationView.Resources>
             <wpfui:NavigationView.MenuItems>
-                <wpfui:NavigationViewItem Content="首页" Icon="{wpfui:SymbolIcon Home28}" TargetPageType="{x:Type pages:Home}" />
-                <wpfui:NavigationViewItem Content="游戏" Icon="{wpfui:SymbolIcon Games16}" TargetPageType="{x:Type pages:DefaultGame}" />
-                <wpfui:NavigationViewItem Content="服务器" Icon="{wpfui:SymbolIcon Server24}" TargetPageType="{x:Type pages:DefaultServer}" />
-                <wpfui:NavigationViewItem Content="官方公告" Icon="{wpfui:SymbolIcon Note16}" TargetPageType="{x:Type pages:NotifyGamePage}" />
-                <wpfui:NavigationViewItem Content="原神" Icon="{wpfui:SymbolIcon AppGeneric24}" TargetPageType="{x:Type pages:GenshinPage}" />
+                <wpfui:NavigationViewItem Content="{DynamicResource Text.Home}" Icon="{wpfui:SymbolIcon Home28}" TargetPageType="{x:Type pages:Home}" />
+                <wpfui:NavigationViewItem Content="{DynamicResource Text.Game}" Icon="{wpfui:SymbolIcon Games16}" TargetPageType="{x:Type pages:DefaultGame}" />
+                <wpfui:NavigationViewItem Content="{DynamicResource Text.Servers}" Icon="{wpfui:SymbolIcon Server24}" TargetPageType="{x:Type pages:DefaultServer}" />
+                <wpfui:NavigationViewItem Content="{DynamicResource Text.Notices}" Icon="{wpfui:SymbolIcon Note16}" TargetPageType="{x:Type pages:NotifyGamePage}" />
+                <wpfui:NavigationViewItem Content="{DynamicResource Text.Genshin}" Icon="{wpfui:SymbolIcon AppGeneric24}" TargetPageType="{x:Type pages:GenshinPage}" />
             </wpfui:NavigationView.MenuItems>
         </wpfui:NavigationView>
         <wpfui:SnackbarPresenter

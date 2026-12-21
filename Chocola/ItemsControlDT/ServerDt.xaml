@@ -10,7 +10,7 @@
     <UserControl.ContextMenu>
         <ContextMenu>
 
-            <MenuItem Header="删除" Click="MenuItem_Click"/>
+            <MenuItem Header="{DynamicResource Text.Delete}" Click="MenuItem_Click"/>
 
         </ContextMenu>
     </UserControl.ContextMenu>
@@ -47,9 +47,9 @@
             </StackPanel>
             <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left">
                 <TextBlock FontSize="15">
-                    <Run Text="人数："/>
+                    <Run Text="{DynamicResource Text.Players}"/>
                     <Run x:Name="PeopleCount"/>
-                    <Run Text="，服务器游戏版本："/>
+                    <Run Text="{DynamicResource Text.Version}"/>
                     <Run x:Name="ServerVersion"/>
                 </TextBlock>
             </StackPanel>
@@ -61,7 +61,7 @@
 
                 <wpfui:Button Padding="20 10" HorizontalAlignment="Right" 
                               Click="Button_Click"
-                          Content="连接"/>
+                          Content="{DynamicResource Text.Connect}"/>
             </StackPanel>
         </Grid>
     </wpfui:Card>

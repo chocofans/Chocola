@@ -25,6 +25,12 @@ namespace Chocola.Pages
         {
             InitializeComponent();
             this.DataContext = new SettingVM();
+            LanguageBox.SelectedValue = TextMap.Current;
+            LanguageBox.SelectionChanged += (sender, e) =>
+            {
+                if (LanguageBox.SelectedValue is string language && language != TextMap.Current)
+                    TextMap.Apply(language);
+            };
         }
     }
 }

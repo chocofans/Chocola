@@ -36,7 +36,7 @@
                     </i:EventTrigger>
                 </i:Interaction.Triggers>
             </ToggleButton>-->
-            <wpfui:Button  Grid.Row="1"  HorizontalAlignment="Right" Icon="Play12" Content="Start Game" Appearance="Primary" VerticalAlignment="Bottom" Margin="0 0 20 20"  Padding="15" FontSize="20" 
+            <wpfui:Button  Grid.Row="1"  HorizontalAlignment="Right" Icon="Play12" Content="{DynamicResource Text.Start}" Appearance="Primary" VerticalAlignment="Bottom" Margin="0 0 20 20"  Padding="15" FontSize="20"
                        Command="{Binding StartGame}"/>
         </StackPanel>
     </Grid>

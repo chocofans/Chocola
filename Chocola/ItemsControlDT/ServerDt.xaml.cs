@@ -80,7 +80,7 @@ namespace Chocola.ItemsControlDT
             ServerStuatePorxy arg = new ServerStuatePorxy()
             {
                 State = ServerStuate.Runing,
-                Message = "连接到服务器成功！"
+                Message = TextMap.Get("Connected")
                 ,
                 Proxy = MyData
             };
@@ -92,14 +92,14 @@ namespace Chocola.ItemsControlDT
             if (await Refallt(this, MyData))
             {
                 StateServer.Foreground = new SolidColorBrush(Colors.Green);
-                TipWindow.Show("状态刷新成功", "服务器状态正常", Wpf.Ui.Controls.SymbolRegular.InprivateAccount16);
+                TipWindow.Show(TextMap.Get("Refreshed"), TextMap.Get("Online"), Wpf.Ui.Controls.SymbolRegular.InprivateAccount16);
 
             }
             else
             {
                 this.PeopleCount.Text = "Null";
-                this.ServerVersion.Text = "服务器寄了";
-                TipWindow.Show("无法连接", "无法连接到服务器！", Wpf.Ui.Controls.SymbolRegular.ErrorCircle24);
+                this.ServerVersion.Text = TextMap.Get("Offline");
+                TipWindow.Show(TextMap.Get("CannotConnect"), TextMap.Get("CannotReach"), Wpf.Ui.Controls.SymbolRegular.ErrorCircle24);
             };
 
         }

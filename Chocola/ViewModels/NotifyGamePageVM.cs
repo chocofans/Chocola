@@ -44,7 +44,7 @@ namespace Chocola.ViewModels
             _NotiMiHaYo = await GameNitify.GetTwoAsync();
             if (NotiGame == null || _NotiMiHaYo == null)
             {
-                TipWindow.Show("公告加载失败", "旅行者似乎网络出现错误了呢", Wpf.Ui.Controls.SymbolRegular.ErrorCircle24);
+                TipWindow.Show(TextMap.Get("NoticeError"), TextMap.Get("NetworkError"), Wpf.Ui.Controls.SymbolRegular.ErrorCircle24);
 
             }
         }

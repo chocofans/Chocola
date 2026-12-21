@@ -46,7 +46,7 @@
                                  Opacity="0.2"/>
             </Grid.Background>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="信仰等级"
+                <TextBlock Text="{DynamicResource Text.Trust}"
                                FontSize="17"
                                HorizontalAlignment="Center" />
                 <TextBlock Text="{Binding Level}"
@@ -54,7 +54,7 @@
                                HorizontalAlignment="Center"/>
             </StackPanel>
             <StackPanel Grid.Column="1" VerticalAlignment="Center" >
-                <TextBlock Text="洞天仙力"
+                <TextBlock Text="{DynamicResource Text.Energy}"
                                FontSize="17"
                                HorizontalAlignment="Center" />
                 <TextBlock Text="{Binding power}"
@@ -63,7 +63,7 @@
             </StackPanel>
 
             <StackPanel Grid.Column="2" VerticalAlignment="Center" >
-                <TextBlock Text="摆件数量"
+                <TextBlock Text="{DynamicResource Text.Furniture}"
                                FontSize="17"
                                HorizontalAlignment="Center" />
                 <TextBlock Text="{Binding bluecount}"
@@ -71,7 +71,7 @@
                                HorizontalAlignment="Center"/>
             </StackPanel>
             <StackPanel Grid.Column="3" VerticalAlignment="Center" >
-                <TextBlock Text="访客数量"
+                <TextBlock Text="{DynamicResource Text.Visitors}"
                                FontSize="17"
                                HorizontalAlignment="Center" />
                 <TextBlock FontSize="15" FontWeight="DemiBold" Text="{Binding peoplecount}"

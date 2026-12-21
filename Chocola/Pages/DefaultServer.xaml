@@ -28,7 +28,7 @@
                 <RowDefinition Height="auto"/>
                 <RowDefinition/>
             </Grid.RowDefinitions>
-            <ui:Button HorizontalAlignment="Left" Content="添加连接" Icon="Add24" Padding="10 10"
+            <ui:Button HorizontalAlignment="Left" Content="{DynamicResource Text.AddConnection}" Icon="Add24" Padding="10 10"
                        Margin="10 10" Command="{Binding AddServer}" Cursor="Hand"/>
         </Grid>
         <ItemsControl Grid.Row="1" ItemsSource="{Binding _Lists,Mode=TwoWay}">
@@ -53,14 +53,14 @@
             <ui:CardControl HorizontalAlignment="Center" VerticalAlignment="Center" >
                 <StackPanel Margin="60">
                     <ui:SymbolIcon FontSize="80" Margin="0 10" Symbol="EmojiLaugh24"/>
-                    <TextBlock FontSize="24" Text="代理已启动"
+                    <TextBlock FontSize="24" Text="{DynamicResource Text.ProxyRunning}"
                                VerticalAlignment="Center" HorizontalAlignment="Center" />
                     <TextBlock 
                         Margin="0 10 0 0"
                         FontSize="15"
-                        Text="如果计算机断网请关闭功能，并重启计算机"/>
-                    <ui:Button Margin="0 10" Padding="10 " Content="关闭连接" Command="{Binding CloseProxy}"/>
-                    <ui:Button Padding="10 " Content="启动游戏！" Command="{Binding Start}"/>
+                        Text="{DynamicResource Text.NetworkHelp}"/>
+                    <ui:Button Margin="0 10" Padding="10 " Content="{DynamicResource Text.Disconnect}" Command="{Binding CloseProxy}"/>
+                    <ui:Button Padding="10 " Content="{DynamicResource Text.Launch}" Command="{Binding Start}"/>
                 </StackPanel>
             </ui:CardControl>
         </Border>

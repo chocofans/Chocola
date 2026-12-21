@@ -47,12 +47,12 @@
                                        FontSize="30"
                                        Margin="0 10"
                                        Text="&#xe61c;"/>
-                            <TextBlock Text="等级：" FontSize="15" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Text.Level}" FontSize="15" VerticalAlignment="Center" />
                             <TextBlock Text="{Binding Level}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
                             <TextBlock Text=" [ " VerticalAlignment="Center" FontSize="15"/>
                             <TextBlock Text="{Binding ServerName}" FontWeight="Bold" FontSize="15" VerticalAlignment="Center"/>
                             <TextBlock Text=" ] " VerticalAlignment="Center" FontSize="15"/>
-                            <TextBlock Text="--- 名称：" VerticalAlignment="Center" FontSize="15"/>
+                            <TextBlock Text="{DynamicResource Text.NameLabel}" VerticalAlignment="Center" FontSize="15"/>
                             <TextBlock Text="{Binding Name}" FontWeight="Bold" VerticalAlignment="Center" FontSize="15"/>
                         </StackPanel>
                     </DataTemplate>
@@ -72,7 +72,7 @@
             <wpfui:Card Style="{DynamicResource CardStyle1}"  Margin="10" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" >
                 <ScrollViewer>
                     <StackPanel>
-                        <TextBlock Text="数据"
+                        <TextBlock Text="{DynamicResource Text.Data}"
                                 FontSize="20"/>
                         <Grid Margin="0 15 0 0">
                             <ProgressBar  x:Name="Pro1"  Maximum="{Binding _MyData.max_resion}" Height="45">
@@ -84,7 +84,7 @@
                             </ProgressBar>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
                                 <TextBlock VerticalAlignment="Center">
-                                <Run Text="脆弱树脂：" FontSize="15" FontWeight="Bold"/>
+                                <Run Text="{DynamicResource Text.Resin}" FontSize="15" FontWeight="Bold"/>
                                 <Run Text="{Binding _MyData.Current_resion}"/>
                                 <Run Text="/"/>
                                 <Run Text="{Binding _MyData.max_resion}"/>
@@ -104,7 +104,7 @@
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center" >
                                 <TextBlock VerticalAlignment="Center" >
-                                <Run Text="洞天宝钱：" FontSize="15" FontWeight="Bold"/>
+                                <Run Text="{DynamicResource Text.Currency}" FontSize="15" FontWeight="Bold"/>
                                 <Run Text="{Binding _MyData.home_money}"/>
                                 <Run Text="/"/>
                                 <Run Text="{Binding _MyData.max_home_money}"/>
@@ -124,7 +124,7 @@
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center" >
                                 <TextBlock VerticalAlignment="Center" >
-                                <Run Text="周本减半：" FontSize="15" FontWeight="Bold"/>
+                                <Run Text="{DynamicResource Text.Weekly}" FontSize="15" FontWeight="Bold"/>
                                 <Run Text="{Binding _MyData.boss}"/>
                                 <Run Text="/"/>
                                 <Run Text="{Binding _MyData.max_boss}"/>
@@ -144,14 +144,14 @@
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center" >
                                 <TextBlock VerticalAlignment="Center" >
-                                <Run Text="质变仪器：" FontSize="15" FontWeight="Bold"/>
+                                <Run Text="{DynamicResource Text.Transformer}" FontSize="15" FontWeight="Bold"/>
                                 <Run Text="{Binding _MyData.transformertime}"/>
                                 <Run Text="/"/>
                                 <Run Text="7"/>
                                 </TextBlock>
                             </StackPanel>
                         </Grid>
-                        <TextBlock Text="每日委托"
+                        <TextBlock Text="{DynamicResource Text.Daily}"
                                 FontSize="20" Margin="0 15 0 0"/>
                         <Grid Margin="0 5 0 0">
                             <ItemsControl HorizontalAlignment="Center"  ItemsSource="{Binding _MyData.Days}">
@@ -194,7 +194,7 @@
                 Grid.Column="1">
                 <ScrollViewer>
                     <StackPanel >
-                        <TextBlock Text="总览"
+                        <TextBlock Text="{DynamicResource Text.Overview}"
                                 FontSize="20"/>
                         <ListView ItemContainerStyle="{DynamicResource ListViewItemContainerStyle1}"
                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"   
@@ -210,7 +210,7 @@
                                 </ItemsPanelTemplate>
                             </ListView.ItemsPanel>
                         </ListView>
-                        <TextBlock Text="大世界"
+                        <TextBlock Text="{DynamicResource Text.World}"
                                 FontSize="20"/>
                         <ItemsControl 
                         ItemsSource="{Binding _Genshinmore.Worlds}"
@@ -221,7 +221,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <TextBlock Text="家园" FontSize="20"/>
+                        <TextBlock Text="{DynamicResource Text.Realm}" FontSize="20"/>
                         <ItemsControl Template="{DynamicResource ItemsControlStyle}" ItemsSource="{Binding _Genshinmore.Homes,Mode=TwoWay}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>

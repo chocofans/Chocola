@@ -28,7 +28,7 @@ namespace Chocola.Pages.GenshinControls
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            (Application.Current.MainWindow as MainWindow)?.MyNavigation.Navigate("设置");
+            (Application.Current.MainWindow as MainWindow)?.MyNavigation.Navigate(typeof(Chocola.Pages.SettingApp));
         }
     }
 }

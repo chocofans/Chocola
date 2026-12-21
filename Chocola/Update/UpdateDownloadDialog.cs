@@ -17,7 +17,7 @@ namespace Chocola.Update
         {
             td = new Window
             {
-                Title = "Downloading Update",
+                Title = TextMap.Get("Downloading"),
                 Width = 420,
                 Height = 150,
                 ResizeMode = ResizeMode.NoResize,
@@ -28,7 +28,7 @@ namespace Chocola.Update
             StackPanel panel = new StackPanel { Margin = new Thickness(16) };
             panel.Children.Add(new TextBlock
             {
-                Text = "Downloading update package for Chocola",
+                Text = TextMap.Get("Package"),
                 Margin = new Thickness(0, 0, 0, 12)
             });
 
@@ -43,7 +43,7 @@ namespace Chocola.Update
 
             Button cancelButton = new Button
             {
-                Content = "Cancel",
+                Content = TextMap.Get("Cancel"),
                 Width = 90,
                 HorizontalAlignment = HorizontalAlignment.Right
             };
@@ -88,7 +88,7 @@ namespace Chocola.Update
             }
             else if (e.Error != null)
             {
-                MessageBox.Show(e.Error.Message, "Update download failed", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(e.Error.Message, TextMap.Get("DownloadFailed"), MessageBoxButton.OK, MessageBoxImage.Error);
                 td.Close();
             }
         }
