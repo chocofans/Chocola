@@ -1,32 +1,61 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using System.Windows;
+using SymbolRegular = Wpf.Ui.Controls.SymbolRegular;
+using Window = System.Windows.Window;
 
 namespace Chocola.Models
 {
-    public static class TipWindow
+    public partial class TipWindow : Window
     {
-        public static void Show(string title, string subtitle, Wpf.Ui.Controls.SymbolRegular icon)
-        {
-            var mainWindow = System.Windows.Application.Current.MainWindow as MainWindow;
+        static readonly Queue<(string Title, string Body, SymbolRegular Icon)> pending = new();
+        static TipWindow current;
 
-            if (mainWindow is null)
+        private TipWindow()
+        {
+            InitializeComponent();
+            var area = SystemParameters.WorkArea;
+            Left = area.Right - Width - 10;
+            Top = area.Bottom - Height - 10;
+        }
+
+        public static void Show(string title, string subtitle, SymbolRegular icon)
+        {
+            Application.Current?.Dispatcher.InvokeAsync(() =>
             {
+                pending.Enqueue((title, subtitle, icon));
+                if (current == null) ShowNext();
+            });
+        }
+
+        static void ShowNext()
+        {
+            if (Application.Current?.MainWindow is not MainWindow launcher || !launcher.IsLoaded)
+            {
+                pending.Clear();
                 return;
             }
+            if (!pending.TryDequeue(out var item)) return;
 
-            var snackbar = new Wpf.Ui.Controls.Snackbar(mainWindow.WindowTitler)
+            current = new TipWindow();
+            current.NoticeTitle.Text = item.Title;
+            current.NoticeBody.Text = item.Body;
+            current.NoticeIcon.Symbol = item.Icon;
+            launcher.Closed += current.LauncherClosed;
+            current.Closed += (sender, e) =>
             {
-                Title = title,
-                Content = subtitle,
-                Icon = new Wpf.Ui.Controls.SymbolIcon(icon),
-                IsCloseButtonEnabled = true,
-                Timeout = TimeSpan.FromSeconds(5)
+                launcher.Closed -= current.LauncherClosed;
+                current = null;
+                ShowNext();
             };
-
-            snackbar.Show();
+            ((Window)current).Show();
         }
+
+        void LauncherClosed(object sender, System.EventArgs e)
+        {
+            pending.Clear();
+            Close();
+        }
+
+        void NotificationCompleted(object sender, System.EventArgs e) => Close();
     }
 }

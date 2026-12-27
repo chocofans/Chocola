@@ -31,4 +31,6 @@
     <Text Key="Music">Muzyka</Text>
     <Text Key="PlayPause">Odtwórz / Wstrzymaj</Text>
     <Text Key="MusicError">Nie można odtworzyć utworu</Text>
+    <Text Key="HideLauncher">Ukryj launcher po uruchomieniu gry</Text>
+    <Text Key="ShowLauncher">Pokaż launcher po zamknięciu gry</Text>
 </TextMap>

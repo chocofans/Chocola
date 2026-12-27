@@ -38,7 +38,7 @@ namespace Chocola
 {
     public partial class MainWindow : Window
     {
-        internal const string CurVersion = "0.15.21"; //ChocolaVersion
+        internal const string CurVersion = "0.15.30"; //ChocolaVersion
         internal const string CurVersionExt = CurVersion + ".0"; //  某些实现需要这样做
 
         public static Window win { get; set; }
@@ -69,6 +69,32 @@ namespace Chocola
     #endif
 
             myini = new Launcher_Ini($@"{Resource.docpath}/GSIConfig/Config/LauncherConfig.ini");
+        }
+
+        internal async Task GameStarted(int pid)
+        {
+            bool hide = myini.IniReadValue("MyLanucherConfig", "HideLauncher") == "True";
+            bool show = myini.IniReadValue("MyLanucherConfig", "ShowLauncher") == "True";
+            if (!IsLoaded || (!hide && !show)) return;
+
+            var minimize = (Storyboard)Resources["WindowMinimizeAnim"];
+            if (hide) minimize.Begin(this, true);
+            if (!show) return;
+
+            try
+            {
+                using var game = System.Diagnostics.Process.GetProcessById(pid);
+                await game.WaitForExitAsync();
+            }
+            catch (ArgumentException)
+            {
+                //游戏可能已经退出
+            }
+
+            if (!IsLoaded) return;
+            //有时候游戏退得快，最小化动画还没放完
+            if (hide) minimize.Remove(this);
+            WindowState = WindowState.Normal;
         }
 
         private void MinimizeCompleted(object sender, System.EventArgs e) => WindowState = WindowState.Minimized;

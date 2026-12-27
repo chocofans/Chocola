@@ -159,6 +159,18 @@ namespace Chocola.ViewModels
             });
         }
 
+        public bool HideLauncher
+        {
+            get => myini.IniReadValue("MyLanucherConfig", "HideLauncher") == "True";
+            set => myini.IniWriteValue("MyLanucherConfig", "HideLauncher", value.ToString());
+        }
+
+        public bool ShowLauncher
+        {
+            get => myini.IniReadValue("MyLanucherConfig", "ShowLauncher") == "True";
+            set => myini.IniWriteValue("MyLanucherConfig", "ShowLauncher", value.ToString());
+        }
+
         private void Openfps()
         {
             myini.IniWriteValue("MyLanucherConfig", "FPS", _OpenFps.ToString());

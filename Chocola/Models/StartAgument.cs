@@ -86,6 +86,10 @@ namespace Chocola.Model
                             UseShellExecute = true
                         };
                         if (!p.Start()) return "0";
+                        int pid = p.Id;
+                        if (MainWindow.win is MainWindow launcher)
+                            _ = launcher.Dispatcher.InvokeAsync(() => launcher.GameStarted(pid));
+
                         if (args.IsFPS)
                             await new Unlocker(p, 144).UnlockAsync();
                         return "1";

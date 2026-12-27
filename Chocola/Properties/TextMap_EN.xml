@@ -156,4 +156,6 @@
     <Text Key="Music">Music</Text>
     <Text Key="PlayPause">Play / Pause</Text>
     <Text Key="MusicError">Unable to play this track</Text>
+    <Text Key="HideLauncher">Hide launcher when game is started</Text>
+    <Text Key="ShowLauncher">Show launcher when the game is closed</Text>
 </TextMap>
