@@ -35,6 +35,7 @@
     <Window.Resources>
         <SolidColorBrush x:Key="WhiteTxt" Color="#D2F8FBFF" po:Freeze="True" />
         <SolidColorBrush x:Key="DarkTxt" Color="#FF101820" po:Freeze="True" />
+        <SolidColorBrush x:Key="TitleIcon" Color="#FFF8FBFF" po:Freeze="True" />
         <SolidColorBrush x:Key="WhiteIco" Color="#FFF8FBFF" po:Freeze="True" />
         <SolidColorBrush x:Key="DCEHoverBG" Color="#18000000" po:Freeze="True" />
         <SolidColorBrush x:Key="DCEPopBG" Color="#94192330" po:Freeze="True" />
@@ -119,7 +120,7 @@
                 </DrawingGroup>
             </DrawingImage.Drawing>
         </DrawingImage>
-        <Style x:Key="BtnStyle" TargetType="Button">
+        <Style x:Key="BtnStyle" TargetType="ButtonBase">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Foreground" Value="{StaticResource WhiteTxt}" />
@@ -128,7 +129,7 @@
             <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True" />
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="Button">
+                    <ControlTemplate TargetType="ButtonBase">
                         <ControlTemplate.Resources>
                             <Storyboard x:Key="BtnHoverAnm">
                                 <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity"
@@ -464,6 +465,7 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="16" />
                         <ColumnDefinition Width="34" />
+                        <ColumnDefinition Width="34" />
                         <ColumnDefinition Width="39" />
                         <ColumnDefinition Width="39" />
                     </Grid.ColumnDefinitions>
@@ -492,19 +494,25 @@
                     <Border Grid.Column="1" Width="1" Height="14" Background="#40FFFFFF"
                             HorizontalAlignment="Center" VerticalAlignment="Center"
                             UseLayoutRounding="False" SnapsToDevicePixels="False" IsHitTestVisible="False" />
-                    <Button x:Name="SettingsBtn" Grid.Column="2" Style="{StaticResource BtnStyle}"
+                    <ContentControl x:Name="MusicPlayer" Grid.Column="2" Focusable="False"
+                                    Template="{DynamicResource MusicPlayerTemplate}">
+                        <ContentControl.Resources>
+                            <ResourceDictionary Source="UserControls/MusicPlayer.xaml" />
+                        </ContentControl.Resources>
+                    </ContentControl>
+                    <Button x:Name="SettingsBtn" Grid.Column="3" Style="{StaticResource BtnStyle}"
                             Click="SettingsBtn_Click"
                             AutomationProperties.Name="Settings">
                         <Image Source="{StaticResource SettingsIco}" Width="16" Height="16" IsHitTestVisible="False" />
                     </Button>
-                    <Button x:Name="min" Grid.Column="3" Style="{StaticResource BtnStyle}"
+                    <Button x:Name="min" Grid.Column="4" Style="{StaticResource BtnStyle}"
                             AutomationProperties.Name="Minimize">
                         <Canvas Width="18" Height="18" IsHitTestVisible="False">
                             <Line X1="4" Y1="9" X2="14" Y2="9" Stroke="{StaticResource WhiteIco}" StrokeThickness="1.6"
                                   StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                         </Canvas>
                     </Button>
-                    <Button x:Name="exit" Grid.Column="4"
+                    <Button x:Name="exit" Grid.Column="5"
                             AutomationProperties.Name="Close">
                         <Button.Style>
                             <Style TargetType="Button" BasedOn="{StaticResource BtnStyle}">

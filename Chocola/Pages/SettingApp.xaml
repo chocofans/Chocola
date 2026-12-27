@@ -110,12 +110,15 @@
                         <StackPanel Margin="10 10 0 0" Grid.Row="4" Grid.Column="1" >
                             <Grid>
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition/>
                                     <ColumnDefinition Width="auto"/>
                                 </Grid.ColumnDefinitions>
-                                <wpfui:TextBox PlaceholderText="{DynamicResource Text.Example}"  HorizontalAlignment="Stretch" Text="{Binding StartArgs.GamePath}"/>
-                                <Button Grid.Row="1"
-                                Grid.Column="1"
+                                <ComboBox Style="{DynamicResource ComboBoxStyle1}" Width="100" Margin="0 0 15 0"
+                                          ItemsSource="{Binding Builds}" SelectedItem="{Binding FolderBuild, Mode=TwoWay}" />
+                                <wpfui:TextBox Grid.Column="1" PlaceholderText="{DynamicResource Text.Example}"
+                                               IsReadOnly="True" Text="{Binding SelectedFolder, Mode=OneWay}"/>
+                                <Button Grid.Column="2"
                                 Content="{DynamicResource Text.Browse}" Padding="10" Margin="10 0 0 0" Command="{Binding SelectGamePath}"/>
                             </Grid>
                         </StackPanel>

@@ -22,6 +22,12 @@ namespace Chocola.Model
 
         public bool IsFPS { get; set; }
 
+        public bool DevVer { get; set; }
+
+        public string DisplayArguments => DevVer ? string.Empty :
+            $"-screen-fullscreen {System.Convert.ToInt32(full)} -screen-height {GameHeight} -screen-width {GameWidth}" +
+            (IsPop ? " -popupwindow 1" : "");
+
         /// <summary>
         /// 游戏宽度
         /// </summary>
@@ -69,47 +75,19 @@ namespace Chocola.Model
                     
                     using (Process p = new Process())
                     {
-                        string pop = "";
-                        if(args.IsPop == true)
+                        string exe = File.Exists(Path.Combine(args.GamePath, "YuanShen.exe"))
+                            ? "YuanShen.exe" : "GenshinImpact.exe";
+                        p.StartInfo = new ProcessStartInfo
                         {
-                            pop = "-popupwindow 1";
-                        }
-                        if(File.Exists(Path.Combine(args.GamePath , "YuanShen.exe"))){
-                            p.StartInfo = new ProcessStartInfo()
-                            {
-                                FileName =Path.Combine( args.GamePath , "YuanShen.exe"),
-                                Verb = "runas",
-                                Arguments = $"-screen-fullscreen {System.Convert.ToInt32(args.full)} -screen-height {args.GameHeight}" +
-                                $" -screen-width {args.GameWidth} {pop}",
-                                WorkingDirectory = args.GamePath,
-                                UseShellExecute = true,
-                            };
-
-                        }
-                        else
-                        {
-                            p.StartInfo = new ProcessStartInfo()
-                            {
-                                FileName =Path.Combine( args.GamePath ,"GenshinImpact.exe"),
-                                Verb = "runas",
-                                Arguments = $"-screen-fullscreen {System.Convert.ToInt32(args.full)} -screen-height {args.GameHeight}" +
-                                $" -screen-width {args.GameWidth} {pop}",
-                                WorkingDirectory = args.GamePath,
-                                UseShellExecute = true,
-                            };
-
-                        }
-                        if(args.IsFPS == true)
-                        {
-                            Unlocker unlocker = new(p, 144);
-                            p.Start();
-                            var result = await unlocker.StartProcessAndUnlockAsync();
-                            return "1";
-                        }
-                        else
-                        {
-                            p.Start();
-                        }
+                            FileName = Path.Combine(args.GamePath, exe),
+                            Verb = "runas",
+                            Arguments = args.DisplayArguments,
+                            WorkingDirectory = args.GamePath,
+                            UseShellExecute = true
+                        };
+                        if (!p.Start()) return "0";
+                        if (args.IsFPS)
+                            await new Unlocker(p, 144).UnlockAsync();
                         return "1";
                     }
                 }

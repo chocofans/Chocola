@@ -34,6 +34,7 @@ namespace Chocola.ViewModels
             myini = new Launcher_Ini($@"{docpath}/GSIConfig/Config/LauncherConfig.ini");
             _EnableUpdates = myini.IniReadValue("Chocola", "EnableUpdates") != "False";
             GameIni = new Launcher_Ini($@"{myini.IniReadValue("MyLanucherConfig", "GamePath")}/config.ini");
+            FolderBuild = myini.LaunchBuild;
             StartArgs = myini.GetAgument();
             RadServerCheck = new RelayCommand(() => setradio());
             HeightGameSizeTextChanged = new RelayCommand<string >((txt) => heightchanged(txt));
@@ -264,9 +265,23 @@ namespace Chocola.ViewModels
             myini.IniWriteValue("MyLanucherConfig", "IsPop", StartArgs.IsPop.ToString());
         }
 
+        public string[] Builds => Launcher_Ini.Builds;
+        private string folderBuild;
+        public string FolderBuild
+        {
+            get => folderBuild;
+            set
+            {
+                if (SetProperty(ref folderBuild, value))
+                    OnPropertyChanged(nameof(SelectedFolder));
+            }
+        }
+
+        public string SelectedFolder => myini.GameFolder(FolderBuild);
+
         private void selectpath()
         {
-            FolderBrowserDialog openfolder = new FolderBrowserDialog();
+            using var openfolder = new FolderBrowserDialog { SelectedPath = SelectedFolder };
             openfolder.Description = TextMap.Get("SelectFolder");
             if(openfolder.ShowDialog() == DialogResult.OK)
             {
@@ -276,9 +291,11 @@ namespace Chocola.ViewModels
                 }
                 else
                 {
-                    myini.IniWriteValue("MyLanucherConfig","GamePath",openfolder.SelectedPath);
+                    myini.IniWriteValue("MyLanucherConfig", Launcher_Ini.PathKey(FolderBuild), openfolder.SelectedPath);
+                    OnPropertyChanged(nameof(SelectedFolder));
+                    if (FolderBuild == "LIVE")
+                        GameIni = new Launcher_Ini(Path.Combine(SelectedFolder, "config.ini"));
                 }
-                StartArgs = myini.GetAgument();
             }
         }
 

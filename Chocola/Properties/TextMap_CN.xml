@@ -145,4 +145,7 @@
     <Text Key="Cancel">取消</Text>
     <Text Key="DownloadFailed">下载更新失败</Text>
     <Text Key="UpdateFailed">更新失败</Text>
+    <Text Key="Music">音乐</Text>
+    <Text Key="PlayPause">播放 / 暂停</Text>
+    <Text Key="MusicError">无法播放此曲目</Text>
 </TextMap>

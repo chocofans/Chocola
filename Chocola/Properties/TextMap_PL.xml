@@ -28,4 +28,7 @@
     <Text Key="Add">Dodaj</Text>
     <Text Key="Connect">Połącz</Text>
     <Text Key="Updates">Aktualizacje</Text>
+    <Text Key="Music">Muzyka</Text>
+    <Text Key="PlayPause">Odtwórz / Wstrzymaj</Text>
+    <Text Key="MusicError">Nie można odtworzyć utworu</Text>
 </TextMap>

@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:wpfui="http://schemas.lepo.co/wpfui/2022/xaml"
+>
+    <ControlTemplate x:Key="MusicPlayerTemplate" TargetType="ContentControl">
+        <Canvas Width="34" Height="26">
+            <ToggleButton x:Name="MusicToggle" Width="34" Height="26" Style="{DynamicResource BtnStyle}"
+                          AutomationProperties.Name="{DynamicResource Text.Music}">
+                <Canvas Width="16" Height="16" IsHitTestVisible="False">
+                    <Path Stroke="{DynamicResource TitleIcon}" StrokeThickness="1.4" StrokeLineJoin="Round"
+                          Data="M5,13 V3 L14,1 V11" />
+                    <Ellipse Canvas.Left="0.3" Canvas.Top="10.3" Width="5.4" Height="5.4"
+                             Stroke="{DynamicResource TitleIcon}" StrokeThickness="1.4" />
+                    <Ellipse Canvas.Left="9.3" Canvas.Top="8.3" Width="5.4" Height="5.4"
+                             Stroke="{DynamicResource TitleIcon}" StrokeThickness="1.4" />
+                </Canvas>
+            </ToggleButton>
+            <Grid Canvas.Top="31" Canvas.Right="-110" Width="250" Height="36"
+                  ClipToBounds="True" IsHitTestVisible="{Binding IsChecked, ElementName=MusicToggle}">
+                <Border x:Name="PlayerBar" Background="#BA101010" CornerRadius="17"
+                        Opacity="0" KeyboardNavigation.TabNavigation="None">
+                    <Border.RenderTransform>
+                        <TranslateTransform Y="-36" />
+                    </Border.RenderTransform>
+                    <Grid Margin="5,0" TextElement.Foreground="{DynamicResource WhiteIco}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Button Style="{DynamicResource BtnStyle}" Command="{Binding Toggle}"
+                                AutomationProperties.Name="{DynamicResource Text.PlayPause}">
+                            <Border Width="24" Height="24" CornerRadius="12" Background="{DynamicResource WhiteIco}">
+                                <wpfui:SymbolIcon x:Name="PlayIcon" Symbol="Play48" Filled="True" FontSize="14"
+                                                  Margin="1,0,0,0" Foreground="{DynamicResource DarkTxt}" />
+                            </Border>
+                        </Button>
+                        <StackPanel Grid.Column="1" Margin="6,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Title}" ToolTip="{Binding Title}" FontSize="12" FontWeight="SemiBold"
+                                       LineHeight="15" LineStackingStrategy="BlockLineHeight" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding Artist}" FontSize="10" Opacity="0.7"
+                                       LineHeight="12" LineStackingStrategy="BlockLineHeight" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Canvas>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Playing}" Value="True">
+                <Setter TargetName="PlayIcon" Property="Symbol" Value="Pause28" />
+                <Setter TargetName="PlayIcon" Property="Margin" Value="0" />
+            </DataTrigger>
+            <Trigger SourceName="MusicToggle" Property="IsChecked" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PlayerBar" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                             To="0" Duration="0:0:0.26" />
+                            <DoubleAnimation Storyboard.TargetName="PlayerBar" Storyboard.TargetProperty="Opacity"
+                                             To="1" Duration="0:0:0.26" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="PlayerBar" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                             To="-36" Duration="0:0:0.32" />
+                            <DoubleAnimation Storyboard.TargetName="PlayerBar" Storyboard.TargetProperty="Opacity"
+                                             To="0" Duration="0:0:0.32" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+</ResourceDictionary>

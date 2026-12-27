@@ -153,4 +153,7 @@
     <Text Key="Cancel">Cancel</Text>
     <Text Key="DownloadFailed">Update download failed</Text>
     <Text Key="UpdateFailed">Update failed</Text>
+    <Text Key="Music">Music</Text>
+    <Text Key="PlayPause">Play / Pause</Text>
+    <Text Key="MusicError">Unable to play this track</Text>
 </TextMap>

@@ -171,6 +171,24 @@ namespace Chocola.Model
         
 
 
+        public static string[] Builds { get; } = new[] { "CB02", "CE09", "LIVE" };
+
+        public string LaunchBuild
+        {
+            get
+            {
+                string build = IniReadValue("MyLanucherConfig", "LaunchBuild");
+                //没有选择版本的时候默认使用正式服
+                return Builds.Contains(build) ? build : "LIVE";
+            }
+            set => IniWriteValue("MyLanucherConfig", "LaunchBuild", value);
+        }
+
+        //正式服沿用原来的游戏路径，测试服单独保存
+        public static string PathKey(string build) => build == "LIVE" ? "GamePath" : "GamePath" + build;
+
+        public string GameFolder(string build) => IniReadValue("MyLanucherConfig", PathKey(build));
+
         public StartAgument GetAgument()
         {
             StartAgument agument = new StartAgument{
@@ -206,7 +224,10 @@ namespace Chocola.Model
 
             agument.IsFPS =System.Convert.ToBoolean(IniReadValue("MyLanucherConfig", "FPS"));
 
-            agument.GamePath = IniReadValue("MyLanucherConfig", "GamePath");
+            var build = LaunchBuild;
+            //根据选择的版本读取对应的游戏路径
+            agument.GamePath = GameFolder(build);
+            agument.DevVer = build is "CB02" or "CE09";
 
             return agument;
         }

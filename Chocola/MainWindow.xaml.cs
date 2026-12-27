@@ -27,6 +27,8 @@ using Wpf.Ui.Appearance;
 
 /*  [MainWindow.xaml 的交互逻辑] by BlameTwo
  *  [更新历史]
+ *     Version 0.15.02 : 2026/12/26 : 版本功能『CB02』
+ *     Version 0.14.74 : 2026/12/24 : 音乐播放器功能
  *     Version 0.13.45 : 2026/12/20 : 版本号
  *     Version 0.12.05 : 2026/12/17 : 添加更新历史. CDebug函数
  *     Version 1.4.5   : 2022/06/16 : WPF版本迁移前的最后一个提交
@@ -36,13 +38,16 @@ namespace Chocola
 {
     public partial class MainWindow : Window
     {
-        internal const string CurVersion = "0.14.19";
-        internal const string CurVersionExt = CurVersion + ".0";
+        internal const string CurVersion = "0.15.21"; //ChocolaVersion
+        internal const string CurVersionExt = CurVersion + ".0"; //  某些实现需要这样做
 
         public static Window win { get; set; }
         public MainWindow()
         {
             InitializeComponent();
+            var player = new Utils.MusicPlayer();
+            MusicPlayer.DataContext = player;
+            Closed += (_, _) => player.Dispose();
             Tag = "v" + CurVersion;
             Title = "Chocola " + Tag;
             //过滤证书

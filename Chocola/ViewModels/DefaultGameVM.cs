@@ -33,10 +33,16 @@ namespace Chocola.ViewModels
             });
         }
         StartGame startAgument = new StartGame();
+        public string LaunchBuild
+        {
+            get => myini.LaunchBuild;
+            set { myini.LaunchBuild = value; OnPropertyChanged(); }
+        }
+
         private async Task start()
         {
-            StartGame startAgument = new StartGame();
-            string a = await startAgument.GO(myini.GetAgument()) ;
+            var args = myini.GetAgument();
+            string a = string.IsNullOrWhiteSpace(args.GamePath) ? "0" : await startAgument.GO(args);
             if (a == "1")
             {
                 TipWindow.Show(TextMap.Get("Started"), TextMap.Get("StartedHelp"), Wpf.Ui.Controls.SymbolRegular.CheckmarkCircle24);
